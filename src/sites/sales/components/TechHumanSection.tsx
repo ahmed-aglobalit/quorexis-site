@@ -216,12 +216,12 @@ export default function TechHumanSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 1 }}
         >
-          <div className="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-foreground/5 border border-border">
-            <span className="text-lg font-semibold">{tr("Technologie", "Technology")}</span>
-            <span className="text-2xl text-accent">+</span>
-            <span className="text-lg font-semibold">{tr("Humain", "Humans")}</span>
-            <span className="text-2xl text-muted">=</span>
-            <span className="text-lg font-semibold text-accent">Pipeline</span>
+          <div className="inline-flex items-center gap-2 sm:gap-4 px-5 sm:px-8 py-4 rounded-full bg-foreground/5 border border-border">
+            <span className="text-base sm:text-lg font-semibold">{tr("Technologie", "Technology")}</span>
+            <span className="text-xl sm:text-2xl text-accent">+</span>
+            <span className="text-base sm:text-lg font-semibold">{tr("Humain", "Humans")}</span>
+            <span className="text-xl sm:text-2xl text-muted">=</span>
+            <span className="text-base sm:text-lg font-semibold text-accent">Pipeline</span>
           </div>
         </motion.div>
 

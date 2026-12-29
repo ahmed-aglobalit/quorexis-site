@@ -363,7 +363,7 @@
     "company": "Entreprise",
     "legal": "Mentions légales",
     "privacy": "Politique de confidentialité",
-    "copyright": "© 2025 Quorexis — France"
+    "copyright": "© 2026 Quorexis — France"
   },
   "seo": {
     "title": "Quorexis | Prospection B2B & SDR externalisés",
@@ -399,7 +399,7 @@
     "recruitment": {
       "title": "Recrutement",
       "headline": "Générez des mandats pour vos consultants en recrutement.",
-      "description": "Nous prospection les entreprises qui recrutent.",
+      "description": "Nous prospectons les entreprises qui recrutent.",
       "targets": ["DRH", "Talent Acquisition", "Dirigeants", "Managers recruteurs"]
     },
     "professionalServices": {

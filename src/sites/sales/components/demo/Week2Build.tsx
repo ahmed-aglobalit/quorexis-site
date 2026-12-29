@@ -40,7 +40,7 @@ export default function Week2Build() {
       className="min-h-[calc(100svh-80px)] py-8 md:py-12 bg-foreground/[0.02] flex flex-col"
       style={{ scrollMarginTop: "80px" }}
     >
-      <div className="mx-auto max-w-[1400px] px-6 md:px-12 lg:px-20 flex-1 flex flex-col">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12 lg:px-20 flex-1 flex flex-col w-full min-w-0">
         {/* Header */}
         <motion.div
           className="mb-6"
@@ -48,7 +48,7 @@ export default function Week2Build() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
             <div className="px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">
                 Week 02 — Build
@@ -65,12 +65,12 @@ export default function Week2Build() {
 
         {/* Pipeline Flow - Compact */}
         <motion.div
-          className="mb-6 overflow-x-auto"
+          className="mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.15 }}
         >
-          <div className="flex items-center gap-1 min-w-max">
+          <div className="flex flex-wrap items-center gap-1">
             {PIPELINE_STEPS.map((step, i) => (
               <motion.div
                 key={step.label}
