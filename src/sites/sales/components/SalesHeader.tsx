@@ -100,7 +100,7 @@ export default function SalesHeader() {
             <span className="sr-only">Quorexis</span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-1" aria-label={isFr ? "Navigation principale" : "Main navigation"}>
             {salesNavigationItems.map((item) => {
               if (item.type === "link") {
                 return (
@@ -202,7 +202,7 @@ export default function SalesHeader() {
       {mobileOpen && (
         <nav
           className="lg:hidden fixed inset-0 top-16 z-[110] bg-background overflow-y-auto"
-          aria-label="Mobile navigation"
+          aria-label={isFr ? "Navigation mobile" : "Mobile navigation"}
         >
           <div className="px-6 py-6 flex flex-col gap-1">
             {salesNavigationItems.map((item) => {

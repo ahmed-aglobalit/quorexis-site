@@ -2,27 +2,31 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const TIMELINE_EVENTS = [
-  { time: "09:02", type: "email", label: "Email envoyé", detail: "Marc Dubois — Datalux" },
-  { time: "10:15", type: "linkedin", label: "LinkedIn accepté", detail: null },
+const getTimelineEvents = (tr: Tr) => [
+  { time: "09:02", type: "email", label: tr("Email envoyé", "Email sent"), detail: "Marc Dubois — Datalux" },
+  { time: "10:15", type: "linkedin", label: tr("LinkedIn accepté", "LinkedIn accepted"), detail: null },
   { time: "11:30", type: "call", label: "Cold call", detail: null },
-  { time: "11:32", type: "objection", label: "Objection", detail: "\"On a un consultant ponctuel\"" },
+  { time: "11:32", type: "objection", label: "Objection", detail: tr("\"On a un consultant ponctuel\"", "\"We have an ad hoc consultant\"") },
   { time: "11:35", type: "handled", label: "Handled", detail: null },
   { time: "15:00", type: "meeting", label: "MEETING BOOKED", detail: null },
 ];
 
-const MEETING_BRIEF = [
-  { label: "Entreprise", value: "Datalux — SaaS 120 emp." },
+const getMeetingBrief = (tr: Tr) => [
+  { label: tr("Entreprise", "Company"), value: tr("Datalux — SaaS 120 emp.", "Datalux — SaaS, 120 employees") },
   { label: "Contact", value: "Marc Dubois, VP Engineering" },
-  { label: "Besoin", value: "Migration cloud, équipe DevOps débordée" },
-  { label: "Objection", value: "\"Consultant ponctuel pour urgences\"" },
-  { label: "Handled", value: "Managed = proactif, pas réactif" },
-  { label: "Intérêt", value: "24/7 monitoring + scaling auto" },
-  { label: "Next step", value: "Discovery call — Jeudi 14:00" },
+  { label: tr("Besoin", "Need"), value: tr("Migration cloud, équipe DevOps débordée", "Cloud migration, overwhelmed DevOps team") },
+  { label: "Objection", value: tr("\"Consultant ponctuel pour urgences\"", "\"Ad hoc consultant for emergencies\"") },
+  { label: "Handled", value: tr("Managed = proactif, pas réactif", "Managed = proactive, not reactive") },
+  { label: tr("Intérêt", "Interest"), value: tr("24/7 monitoring + scaling auto", "24/7 monitoring + auto scaling") },
+  { label: "Next step", value: tr("Discovery call — Jeudi 14:00", "Discovery call — Thursday 14:00") },
 ];
 
 export default function Week3Activate() {
+  const { tr } = useLang();
+  const TIMELINE_EVENTS = getTimelineEvents(tr);
+  const MEETING_BRIEF = getMeetingBrief(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -108,11 +112,11 @@ export default function Week3Activate() {
               </span>
             </div>
             <div className="px-3 py-1 rounded-full bg-foreground/5 border border-border">
-              <span className="text-xs text-muted">Campagne CloudAxis</span>
+              <span className="text-xs text-muted">{tr("Campagne CloudAxis", "CloudAxis campaign")}</span>
             </div>
           </div>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-tight">
-            Votre SDR entre en conversation<span className="text-muted"> avec votre marché.</span>
+            {tr("Votre SDR entre en conversation", "Your SDR starts the conversation")}<span className="text-muted"> {tr("avec votre marché.", "with your market.")}</span>
           </h2>
         </motion.div>
 
@@ -181,7 +185,7 @@ export default function Week3Activate() {
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-accent">
-                Meeting Brief — Transmis à votre commercial
+                {tr("Meeting Brief — Transmis à votre commercial", "Meeting Brief — Sent to your sales rep")}
               </h3>
               <span className="text-[10px] text-accent/70">WE PROSPECT. YOU CLOSE.</span>
             </div>
@@ -201,7 +205,7 @@ export default function Week3Activate() {
             </div>
             <div className="mt-3 p-2 rounded-lg bg-accent/10 border border-accent/20">
               <p className="text-[10px] text-center text-accent">
-                Votre commercial arrive préparé, pas pour découvrir.
+                {tr("Votre commercial arrive préparé, pas pour découvrir.", "Your sales rep arrives prepared, not to find out the basics.")}
               </p>
             </div>
           </motion.div>
@@ -221,14 +225,14 @@ export default function Week3Activate() {
               </svg>
               <span className="text-xs font-semibold">MEETING BOOKED</span>
             </div>
-            <span className="text-sm text-muted hidden md:inline">Mais on ne s&apos;arrête pas là.</span>
+            <span className="text-sm text-muted hidden md:inline">{tr("Mais on ne s'arrête pas là.", "But we don't stop there.")}</span>
           </div>
           <button
             type="button"
             onClick={scrollToWeek4}
             className="group flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
           >
-            <span className="text-sm font-medium">Voir les optimisations</span>
+            <span className="text-sm font-medium">{tr("Voir les optimisations", "See the optimizations")}</span>
             <motion.div
               animate={{ x: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}

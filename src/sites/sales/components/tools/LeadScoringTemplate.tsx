@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useLang, type Tr } from "@/i18n/useLang";
 
 type Criterion = {
   id: string;
@@ -11,11 +12,11 @@ type Criterion = {
   options: { label: string; score: number }[];
 };
 
-const DEFAULT_CRITERIA: Criterion[] = [
+const getDefaultCriteria = (tr: Tr): Criterion[] => [
   {
     id: "company_size",
     category: "firmographic",
-    label: "Taille entreprise",
+    label: tr("Taille entreprise", "Company size"),
     weight: 15,
     options: [
       { label: "1-10", score: 5 },
@@ -28,85 +29,87 @@ const DEFAULT_CRITERIA: Criterion[] = [
   {
     id: "industry",
     category: "firmographic",
-    label: "Industrie",
+    label: tr("Industrie", "Industry"),
     weight: 10,
     options: [
-      { label: "ICP exact", score: 15 },
+      { label: tr("ICP exact", "Exact ICP"), score: 15 },
       { label: "Adjacent", score: 10 },
-      { label: "Hors cible", score: 0 },
+      { label: tr("Hors cible", "Off target"), score: 0 },
     ],
   },
   {
     id: "revenue",
     category: "firmographic",
-    label: "CA estimé",
+    label: tr("CA estimé", "Estimated revenue"),
     weight: 10,
     options: [
-      { label: "< 1M€", score: 5 },
-      { label: "1-10M€", score: 15 },
-      { label: "10-50M€", score: 12 },
-      { label: "> 50M€", score: 8 },
+      { label: tr("< 1M€", "< €1M"), score: 5 },
+      { label: tr("1-10M€", "€1-10M"), score: 15 },
+      { label: tr("10-50M€", "€10-50M"), score: 12 },
+      { label: tr("> 50M€", "> €50M"), score: 8 },
     ],
   },
   {
     id: "job_title",
     category: "firmographic",
-    label: "Titre du contact",
+    label: tr("Titre du contact", "Contact job title"),
     weight: 15,
     options: [
       { label: "C-Level", score: 15 },
-      { label: "VP / Directeur", score: 12 },
+      { label: tr("VP / Directeur", "VP / Director"), score: 12 },
       { label: "Manager", score: 8 },
-      { label: "Contributeur", score: 3 },
+      { label: tr("Contributeur", "Individual contributor"), score: 3 },
     ],
   },
   {
     id: "email_open",
     category: "engagement",
-    label: "Ouverture emails",
+    label: tr("Ouverture emails", "Email opens"),
     weight: 10,
     options: [
-      { label: "3+ fois", score: 15 },
-      { label: "1-2 fois", score: 8 },
-      { label: "Jamais", score: 0 },
+      { label: tr("3+ fois", "3+ times"), score: 15 },
+      { label: tr("1-2 fois", "1-2 times"), score: 8 },
+      { label: tr("Jamais", "Never"), score: 0 },
     ],
   },
   {
     id: "link_click",
     category: "engagement",
-    label: "Clics liens",
+    label: tr("Clics liens", "Link clicks"),
     weight: 15,
     options: [
-      { label: "Oui", score: 15 },
-      { label: "Non", score: 0 },
+      { label: tr("Oui", "Yes"), score: 15 },
+      { label: tr("Non", "No"), score: 0 },
     ],
   },
   {
     id: "reply",
     category: "engagement",
-    label: "Réponse email",
+    label: tr("Réponse email", "Email reply"),
     weight: 15,
     options: [
       { label: "Positive", score: 20 },
-      { label: "Neutre/Question", score: 10 },
-      { label: "Négative", score: -5 },
-      { label: "Pas de réponse", score: 0 },
+      { label: tr("Neutre/Question", "Neutral/Question"), score: 10 },
+      { label: tr("Négative", "Negative"), score: -5 },
+      { label: tr("Pas de réponse", "No reply"), score: 0 },
     ],
   },
   {
     id: "linkedin",
     category: "behavioral",
-    label: "Engagement LinkedIn",
+    label: tr("Engagement LinkedIn", "LinkedIn engagement"),
     weight: 10,
     options: [
-      { label: "Connexion acceptée", score: 10 },
-      { label: "Vue profil", score: 5 },
-      { label: "Aucun", score: 0 },
+      { label: tr("Connexion acceptée", "Connection accepted"), score: 10 },
+      { label: tr("Vue profil", "Profile view"), score: 5 },
+      { label: tr("Aucun", "None"), score: 0 },
     ],
   },
 ];
 
 export function LeadScoringTemplate() {
+  const { tr } = useLang();
+  const DEFAULT_CRITERIA = getDefaultCriteria(tr);
   const [criteria, setCriteria] = useState<Criterion[]>(DEFAULT_CRITERIA);
   const [scores, setScores] = useState<Record<string, number>>({});
 
@@ -147,7 +150,7 @@ export function LeadScoringTemplate() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-xl font-semibold">Lead Scoring Template</h3>
-          <p className="text-sm text-muted">Créez votre grille de scoring personnalisée.</p>
+          <p className="text-sm text-muted">{tr("Créez votre grille de scoring personnalisée.", "Create your custom scoring grid.")}</p>
         </div>
         <button
           type="button"
@@ -166,7 +169,7 @@ export function LeadScoringTemplate() {
       >
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-muted">Score actuel</p>
+            <p className="text-sm text-muted">{tr("Score actuel", "Current score")}</p>
             <p className="text-4xl font-bold">{totalScore} pts</p>
           </div>
           <div className="text-right">
@@ -182,7 +185,7 @@ export function LeadScoringTemplate() {
             transition={{ duration: 0.5 }}
           />
         </div>
-        <p className="text-xs text-muted mt-2 text-center">{percentage}% du score maximum</p>
+        <p className="text-xs text-muted mt-2 text-center">{percentage}{tr("% du score maximum", "% of the maximum score")}</p>
       </motion.div>
 
       {/* Criteria by category */}
@@ -190,9 +193,9 @@ export function LeadScoringTemplate() {
         {Object.entries(groupedCriteria).map(([category, items]) => (
           <div key={category}>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-muted mb-4">
-              {category === "firmographic" && "Données firmographiques"}
+              {category === "firmographic" && tr("Données firmographiques", "Firmographic data")}
               {category === "engagement" && "Engagement"}
-              {category === "behavioral" && "Comportement"}
+              {category === "behavioral" && tr("Comportement", "Behavior")}
             </h4>
             <div className="space-y-4">
               {items.map((criterion) => (
@@ -203,7 +206,7 @@ export function LeadScoringTemplate() {
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm font-medium">{criterion.label}</span>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-muted">Poids:</span>
+                      <span className="text-xs text-muted">{tr("Poids:", "Weight:")}</span>
                       <input
                         type="number"
                         min={1}
@@ -240,15 +243,15 @@ export function LeadScoringTemplate() {
 
       {/* Legend */}
       <div className="mt-8 p-4 rounded-lg bg-accent/5 border border-accent/20">
-        <p className="text-sm font-semibold mb-2">Interprétation du score</p>
+        <p className="text-sm font-semibold mb-2">{tr("Interprétation du score", "How to read the score")}</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span>A (80%+): Contact prioritaire</span>
+            <span>{tr("A (80%+): Contact prioritaire", "A (80%+): Priority contact")}</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-yellow-500" />
-            <span>B (60-79%): À travailler</span>
+            <span>{tr("B (60-79%): À travailler", "B (60-79%): To work on")}</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-orange-500" />
@@ -256,7 +259,7 @@ export function LeadScoringTemplate() {
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-red-500" />
-            <span>D (&lt;40%): Non qualifié</span>
+            <span>{tr("D (<40%): Non qualifié", "D (<40%): Not qualified")}</span>
           </div>
         </div>
       </div>

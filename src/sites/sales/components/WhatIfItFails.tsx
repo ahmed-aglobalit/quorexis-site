@@ -2,18 +2,21 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const ANALYSIS_POINTS = [
-  "ICP — Le ciblage est-il pertinent ?",
-  "Data — Les contacts sont-ils les bons ?",
-  "Messaging — L'angle résonne-t-il ?",
-  "Channel — Le canal est-il adapté ?",
-  "Timing — Le moment est-il opportun ?",
-  "Objections — Que disent les prospects ?",
-  "Offer — L'offre est-elle claire et attractive ?",
+const getAnalysisPoints = (tr: Tr) => [
+  tr("ICP — Le ciblage est-il pertinent ?", "ICP — Is the targeting relevant?"),
+  tr("Data — Les contacts sont-ils les bons ?", "Data — Are these the right contacts?"),
+  tr("Messaging — L'angle résonne-t-il ?", "Messaging — Does the angle resonate?"),
+  tr("Channel — Le canal est-il adapté ?", "Channel — Is the channel right?"),
+  tr("Timing — Le moment est-il opportun ?", "Timing — Is it the right moment?"),
+  tr("Objections — Que disent les prospects ?", "Objections — What are prospects saying?"),
+  tr("Offer — L'offre est-elle claire et attractive ?", "Offer — Is the offer clear and attractive?"),
 ];
 
 export default function WhatIfItFails() {
+  const { tr } = useLang();
+  const ANALYSIS_POINTS = getAnalysisPoints(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -28,24 +31,22 @@ export default function WhatIfItFails() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">
-              Transparence
+              {tr("Transparence", "Transparency")}
             </p>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
-              Et si le marché ne répond pas ?
+              {tr("Et si le marché ne répond pas ?", "What if the market doesn't respond?")}
             </h2>
             <p className="text-lg text-muted mb-6">
-              Nous n&apos;essayons pas de compenser une mauvaise campagne en augmentant simplement le volume.
+              {tr("Nous n'essayons pas de compenser une mauvaise campagne en augmentant simplement le volume.", "We don't try to make up for a poor campaign by simply increasing volume.")}
             </p>
             <p className="text-muted mb-8">
-              Si les résultats ne sont pas au rendez-vous, nous analysons chaque étape du funnel pour comprendre
-              où se situe le blocage et comment l&apos;adresser.
+              {tr("Si les résultats ne sont pas au rendez-vous, nous analysons chaque étape du funnel pour comprendre où se situe le blocage et comment l'adresser.", "If the results aren't there, we analyze every step of the funnel to understand where the blockage is and how to address it.")}
             </p>
 
             <div className="p-6 rounded-xl bg-foreground text-background">
-              <p className="font-semibold mb-2">Notre engagement</p>
+              <p className="font-semibold mb-2">{tr("Notre engagement", "Our commitment")}</p>
               <p className="text-sm text-background/70">
-                Si le problème vient du marché ou de l&apos;offre, nous vous le dirons. Nous préférons une
-                conversation honnête à une campagne qui tourne dans le vide.
+                {tr("Si le problème vient du marché ou de l'offre, nous vous le dirons. Nous préférons une conversation honnête à une campagne qui tourne dans le vide.", "If the problem comes from the market or the offer, we will tell you. We prefer an honest conversation to a campaign that goes nowhere.")}
               </p>
             </div>
           </motion.div>
@@ -56,7 +57,7 @@ export default function WhatIfItFails() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <p className="text-sm font-semibold text-muted mb-6">Ce que nous analysons</p>
+            <p className="text-sm font-semibold text-muted mb-6">{tr("Ce que nous analysons", "What we analyze")}</p>
             <div className="space-y-3">
               {ANALYSIS_POINTS.map((point, i) => (
                 <motion.div
@@ -75,8 +76,7 @@ export default function WhatIfItFails() {
             </div>
 
             <p className="mt-6 text-sm text-muted">
-              Chaque point faible identifié devient une piste d&apos;optimisation : nouveau segment,
-              nouvel angle, nouvelle cadence, traitement d&apos;objection, adaptation des canaux.
+              {tr("Chaque point faible identifié devient une piste d'optimisation : nouveau segment, nouvel angle, nouvelle cadence, traitement d'objection, adaptation des canaux.", "Every weak point we identify becomes something to optimize: new segment, new angle, new cadence, objection handling, channel adjustments.")}
             </p>
           </motion.div>
         </div>

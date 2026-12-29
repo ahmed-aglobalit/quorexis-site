@@ -25,12 +25,6 @@ export async function generateMetadata({
   };
 }
 
-function openAssistant() {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
-  }
-}
-
 export default async function WhyQuorexisPage({
   params,
 }: {
@@ -114,8 +108,8 @@ export default async function WhyQuorexisPage({
         text={locale === "fr"
           ? "En 30 minutes, nous analysons votre cible, votre panier moyen et vos objectifs pour déterminer si une campagne Quorexis a du sens pour votre entreprise."
           : "In 30 minutes, we analyze your target, your average deal size and your objectives to determine if a Quorexis campaign makes sense for your company."}
-        ctaText={locale === "fr" ? "Parler de mon marché" : "Talk about my market"}
-        ctaOnClick={openAssistant}
+        ctaText={locale === "fr" ? "Parler de mon marché" : "Discuss my market"}
+        ctaOpensAssistant
       />
     </>
   );

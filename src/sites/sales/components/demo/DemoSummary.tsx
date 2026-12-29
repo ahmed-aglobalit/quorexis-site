@@ -3,16 +3,17 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
+import { useLang, type Tr } from "@/i18n/useLang";
 
 function openAssistant() {
   window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
 }
 
-const WEEKS_SUMMARY = [
-  { week: "01", label: "Strategy", result: "ICP CloudAxis validé" },
-  { week: "02", label: "Build", result: "847 accounts, séquences prêtes" },
-  { week: "03", label: "Activate", result: "Meeting Datalux booked" },
-  { week: "04", label: "Optimize", result: "CTO retiré, V2 live" },
+const getWeeksSummary = (tr: Tr) => [
+  { week: "01", label: "Strategy", result: tr("ICP CloudAxis validé", "CloudAxis ICP validated") },
+  { week: "02", label: "Build", result: tr("847 accounts, séquences prêtes", "847 accounts, sequences ready") },
+  { week: "03", label: "Activate", result: tr("Meeting Datalux booked", "Datalux meeting booked") },
+  { week: "04", label: "Optimize", result: tr("CTO retiré, V2 live", "CTO removed, V2 live") },
 ];
 
 const PIPELINE_FLOW = [
@@ -27,6 +28,8 @@ const PIPELINE_FLOW = [
 ];
 
 export default function DemoSummary() {
+  const { tr } = useLang();
+  const WEEKS_SUMMARY = getWeeksSummary(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -50,12 +53,12 @@ export default function DemoSummary() {
               <polyline points="20 6 9 17 4 12" />
             </svg>
             <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-              Vos 30 premiers jours — CloudAxis
+              {tr("Vos 30 premiers jours — CloudAxis", "Your first 30 days — CloudAxis")}
             </span>
           </div>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-tight">
-            En quatre semaines, votre outbound est passé<br />
-            <span className="text-accent">d&apos;une hypothèse à une campagne active.</span>
+            {tr("En quatre semaines, votre outbound est passé", "In four weeks, your outbound went")}<br />
+            <span className="text-accent">{tr("d'une hypothèse à une campagne active.", "from a hypothesis to a live campaign.")}</span>
           </h2>
         </motion.div>
 
@@ -127,11 +130,10 @@ export default function DemoSummary() {
           transition={{ duration: 0.5, delay: 0.45 }}
         >
           <h3 className="text-lg md:text-xl font-semibold mb-3">
-            Et le mois suivant ?
+            {tr("Et le mois suivant ?", "And the following month?")}
           </h3>
           <p className="text-sm text-muted">
-            Nous ne repartons pas de zéro. Votre SDR continue avec un ICP plus précis,
-            des scripts enrichis et une campagne optimisée par les retours du marché.
+            {tr("Nous ne repartons pas de zéro. Votre SDR continue avec un ICP plus précis, des scripts enrichis et une campagne optimisée par les retours du marché.", "We don't start from scratch. Your SDR continues with a sharper ICP, richer scripts and a campaign optimized by market feedback.")}
           </p>
         </motion.div>
 
@@ -143,14 +145,14 @@ export default function DemoSummary() {
           transition={{ duration: 0.5, delay: 0.55 }}
         >
           <p className="text-sm text-muted mb-6">
-            Vous connaissez maintenant exactement le fonctionnement.
+            {tr("Vous connaissez maintenant exactement le fonctionnement.", "Now you know exactly how it works.")}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-4">
             <Link
               href="/tools/budget-calculator"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-white font-medium rounded-lg hover:bg-accent/90 transition-all duration-200"
             >
-              Simuler ma campagne
+              {tr("Simuler ma campagne", "Simulate my campaign")}
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path d="M9 5l7 7-7 7" />
               </svg>
@@ -160,14 +162,14 @@ export default function DemoSummary() {
               onClick={openAssistant}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-background font-medium rounded-lg hover:bg-foreground/90 transition-all duration-200"
             >
-              Parler avec un expert
+              {tr("Parler avec un expert", "Talk to an expert")}
             </button>
           </div>
           <Link
             href="/offres"
             className="inline-flex items-center gap-2 text-xs text-muted hover:text-foreground transition-colors"
           >
-            Revoir les offres
+            {tr("Revoir les offres", "Review the offers")}
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path d="M9 5l7 7-7 7" />
             </svg>

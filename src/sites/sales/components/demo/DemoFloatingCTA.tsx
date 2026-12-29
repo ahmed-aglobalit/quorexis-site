@@ -2,16 +2,18 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useLang } from "@/i18n/useLang";
 
 const CTA_MESSAGES = [
-  { id: "demo-intro", text: "Commencer la semaine 1", next: "demo-week-1" },
-  { id: "demo-week-1", text: "Voir la construction de la campagne", next: "demo-week-2" },
-  { id: "demo-week-2", text: "Voir votre SDR en action", next: "demo-week-3" },
-  { id: "demo-week-3", text: "Voir l'optimisation", next: "demo-week-4" },
-  { id: "demo-week-4", text: "Voir le résultat du premier mois", next: "demo-summary" },
+  { id: "demo-intro", text: "Commencer la semaine 1", textEn: "Start week 1", next: "demo-week-1" },
+  { id: "demo-week-1", text: "Voir la construction de la campagne", textEn: "See the campaign being built", next: "demo-week-2" },
+  { id: "demo-week-2", text: "Voir votre SDR en action", textEn: "See your SDR in action", next: "demo-week-3" },
+  { id: "demo-week-3", text: "Voir l'optimisation", textEn: "See the optimization", next: "demo-week-4" },
+  { id: "demo-week-4", text: "Voir le résultat du premier mois", textEn: "See the first month's results", next: "demo-summary" },
 ];
 
 export default function DemoFloatingCTA() {
+  const { tr } = useLang();
   const [currentCTA, setCurrentCTA] = useState<typeof CTA_MESSAGES[0] | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -69,7 +71,7 @@ export default function DemoFloatingCTA() {
           transition={{ duration: 0.3 }}
         >
           <span className="text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors">
-            {currentCTA.text}
+            {tr(currentCTA.text, currentCTA.textEn)}
           </span>
           <motion.div
             animate={{ y: [0, 4, 0] }}

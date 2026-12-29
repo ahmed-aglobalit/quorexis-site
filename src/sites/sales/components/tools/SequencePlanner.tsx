@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useLang, type Tr } from "@/i18n/useLang";
 
 type ChannelType = "email" | "linkedin" | "call" | "sms";
 
@@ -12,51 +13,51 @@ type Step = {
   action: string;
 };
 
-const CHANNEL_CONFIG: Record<ChannelType, { label: string; color: string; icon: string }> = {
+const getChannelConfig = (tr: Tr): Record<ChannelType, { label: string; color: string; icon: string }> => ({
   email: { label: "Email", color: "bg-blue-500", icon: "✉" },
   linkedin: { label: "LinkedIn", color: "bg-sky-600", icon: "in" },
-  call: { label: "Appel", color: "bg-green-500", icon: "☎" },
+  call: { label: tr("Appel", "Call"), color: "bg-green-500", icon: "☎" },
   sms: { label: "SMS", color: "bg-purple-500", icon: "💬" },
-};
+});
 
-const DEFAULT_ACTIONS: Record<ChannelType, string[]> = {
-  email: ["Email initial", "Relance valeur", "Étude de cas", "Dernier email"],
-  linkedin: ["Connexion", "Message intro", "Partage contenu", "Relance"],
-  call: ["Appel découverte", "Suivi", "Qualification"],
-  sms: ["Rappel RDV", "Suivi rapide"],
-};
+const getDefaultActions = (tr: Tr): Record<ChannelType, string[]> => ({
+  email: [tr("Email initial", "Initial email"), tr("Relance valeur", "Value follow-up"), tr("Étude de cas", "Case study"), tr("Dernier email", "Final email")],
+  linkedin: [tr("Connexion", "Connection request"), tr("Message intro", "Intro message"), tr("Partage contenu", "Content share"), tr("Relance", "Follow-up")],
+  call: [tr("Appel découverte", "Discovery call"), tr("Suivi", "Follow-up"), "Qualification"],
+  sms: [tr("Rappel RDV", "Meeting reminder"), tr("Suivi rapide", "Quick follow-up")],
+});
 
-const TEMPLATES = [
+const getTemplates = (tr: Tr) => [
   {
-    name: "Standard 10 jours",
+    name: tr("Standard 10 jours", "Standard 10 days"),
     steps: [
-      { day: 1, channel: "email" as ChannelType, action: "Email initial" },
-      { day: 2, channel: "linkedin" as ChannelType, action: "Connexion" },
-      { day: 4, channel: "email" as ChannelType, action: "Relance valeur" },
-      { day: 6, channel: "linkedin" as ChannelType, action: "Message intro" },
-      { day: 8, channel: "call" as ChannelType, action: "Appel découverte" },
-      { day: 10, channel: "email" as ChannelType, action: "Dernier email" },
+      { day: 1, channel: "email" as ChannelType, action: tr("Email initial", "Initial email") },
+      { day: 2, channel: "linkedin" as ChannelType, action: tr("Connexion", "Connection request") },
+      { day: 4, channel: "email" as ChannelType, action: tr("Relance valeur", "Value follow-up") },
+      { day: 6, channel: "linkedin" as ChannelType, action: tr("Message intro", "Intro message") },
+      { day: 8, channel: "call" as ChannelType, action: tr("Appel découverte", "Discovery call") },
+      { day: 10, channel: "email" as ChannelType, action: tr("Dernier email", "Final email") },
     ],
   },
   {
-    name: "Agressif 7 jours",
+    name: tr("Agressif 7 jours", "Aggressive 7 days"),
     steps: [
-      { day: 1, channel: "email" as ChannelType, action: "Email initial" },
-      { day: 1, channel: "linkedin" as ChannelType, action: "Connexion" },
-      { day: 3, channel: "call" as ChannelType, action: "Appel découverte" },
-      { day: 4, channel: "email" as ChannelType, action: "Relance valeur" },
-      { day: 5, channel: "linkedin" as ChannelType, action: "Message intro" },
-      { day: 7, channel: "email" as ChannelType, action: "Dernier email" },
+      { day: 1, channel: "email" as ChannelType, action: tr("Email initial", "Initial email") },
+      { day: 1, channel: "linkedin" as ChannelType, action: tr("Connexion", "Connection request") },
+      { day: 3, channel: "call" as ChannelType, action: tr("Appel découverte", "Discovery call") },
+      { day: 4, channel: "email" as ChannelType, action: tr("Relance valeur", "Value follow-up") },
+      { day: 5, channel: "linkedin" as ChannelType, action: tr("Message intro", "Intro message") },
+      { day: 7, channel: "email" as ChannelType, action: tr("Dernier email", "Final email") },
     ],
   },
   {
-    name: "Soft 14 jours",
+    name: tr("Soft 14 jours", "Soft 14 days"),
     steps: [
-      { day: 1, channel: "email" as ChannelType, action: "Email initial" },
-      { day: 4, channel: "linkedin" as ChannelType, action: "Connexion" },
-      { day: 7, channel: "email" as ChannelType, action: "Étude de cas" },
-      { day: 10, channel: "linkedin" as ChannelType, action: "Partage contenu" },
-      { day: 14, channel: "email" as ChannelType, action: "Dernier email" },
+      { day: 1, channel: "email" as ChannelType, action: tr("Email initial", "Initial email") },
+      { day: 4, channel: "linkedin" as ChannelType, action: tr("Connexion", "Connection request") },
+      { day: 7, channel: "email" as ChannelType, action: tr("Étude de cas", "Case study") },
+      { day: 10, channel: "linkedin" as ChannelType, action: tr("Partage contenu", "Content share") },
+      { day: 14, channel: "email" as ChannelType, action: tr("Dernier email", "Final email") },
     ],
   },
 ];
@@ -64,6 +65,10 @@ const TEMPLATES = [
 let stepId = 0;
 
 export function SequencePlanner() {
+  const { tr } = useLang();
+  const CHANNEL_CONFIG = getChannelConfig(tr);
+  const DEFAULT_ACTIONS = getDefaultActions(tr);
+  const TEMPLATES = getTemplates(tr);
   const [steps, setSteps] = useState<Step[]>([]);
   const [selectedChannel, setSelectedChannel] = useState<ChannelType>("email");
 
@@ -90,7 +95,7 @@ export function SequencePlanner() {
     );
   };
 
-  const loadTemplate = (template: typeof TEMPLATES[0]) => {
+  const loadTemplate = (template: ReturnType<typeof getTemplates>[0]) => {
     setSteps(
       template.steps.map((s) => ({
         ...s,
@@ -105,7 +110,7 @@ export function SequencePlanner() {
   return (
     <div className="bg-background border border-border rounded-2xl p-6 md:p-8">
       <h3 className="text-xl font-semibold mb-2">Sequence Planner</h3>
-      <p className="text-sm text-muted mb-6">Construisez votre cadence de prospection multicanale.</p>
+      <p className="text-sm text-muted mb-6">{tr("Construisez votre cadence de prospection multicanale.", "Build your multichannel prospecting cadence.")}</p>
 
       {/* Templates */}
       <div className="mb-6">
@@ -147,7 +152,7 @@ export function SequencePlanner() {
           onClick={addStep}
           className="px-4 py-2 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
         >
-          + Ajouter {CHANNEL_CONFIG[selectedChannel].label}
+          {tr("+ Ajouter", "+ Add")} {CHANNEL_CONFIG[selectedChannel].label}
         </button>
       </div>
 
@@ -166,7 +171,7 @@ export function SequencePlanner() {
                   key={day}
                   className="flex-1 text-center text-xs text-muted min-w-[50px]"
                 >
-                  J{day}
+                  {tr("J", "D")}{day}
                 </div>
               ))}
             </div>
@@ -200,7 +205,7 @@ export function SequencePlanner() {
                   </div>
                   <div className="flex-1 flex items-center gap-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-muted">Jour</span>
+                      <span className="text-sm text-muted">{tr("Jour", "Day")}</span>
                       <input
                         type="number"
                         min={1}
@@ -237,7 +242,7 @@ export function SequencePlanner() {
       {/* Summary */}
       {steps.length > 0 && (
         <div className="mt-6 p-4 rounded-lg bg-accent/5 border border-accent/20">
-          <p className="text-sm font-semibold mb-2">Résumé</p>
+          <p className="text-sm font-semibold mb-2">{tr("Résumé", "Summary")}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             <div>
               <p className="text-2xl font-bold">{steps.length}</p>
@@ -245,7 +250,7 @@ export function SequencePlanner() {
             </div>
             <div>
               <p className="text-2xl font-bold">{maxDay}</p>
-              <p className="text-xs text-muted">jours</p>
+              <p className="text-xs text-muted">{tr("jours", "days")}</p>
             </div>
             <div>
               <p className="text-2xl font-bold">{steps.filter((s) => s.channel === "email").length}</p>
@@ -253,7 +258,7 @@ export function SequencePlanner() {
             </div>
             <div>
               <p className="text-2xl font-bold">{new Set(steps.map((s) => s.channel)).size}</p>
-              <p className="text-xs text-muted">canaux</p>
+              <p className="text-xs text-muted">{tr("canaux", "channels")}</p>
             </div>
           </div>
         </div>

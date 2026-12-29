@@ -2,8 +2,16 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { PRICING_CONFIG, COMPARISON_TABLE, PRICING_FAQ } from "../config/pricing";
+import {
+  PRICING_CONFIG,
+  PLAN_TEXT_EN,
+  COMPARISON_TABLE,
+  COMPARISON_TABLE_EN,
+  PRICING_FAQ,
+  PRICING_FAQ_EN,
+} from "../config/pricing";
 import { Link } from "@/i18n/navigation";
+import { useLang } from "@/i18n/useLang";
 
 function openAssistant() {
   window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
@@ -26,12 +34,14 @@ function OfferCard({
   isHighlight = false,
   hasTeamLead = false
 }: {
-  id: string;
+  id: keyof typeof PRICING_CONFIG;
   plan: PlanConfig;
   highlights: string[];
   isHighlight?: boolean;
   hasTeamLead?: boolean;
 }) {
+  const { isFr, tr, eur } = useLang();
+  const text = isFr ? plan : PLAN_TEXT_EN[id];
 
   return (
     <motion.div
@@ -48,7 +58,7 @@ function OfferCard({
     >
       {isHighlight && (
         <div className="absolute -top-3 left-8 px-4 py-1 bg-accent text-white text-xs font-semibold rounded-full uppercase tracking-wider">
-          Recommandé
+          {tr("Recommandé", "Recommended")}
         </div>
       )}
 
@@ -59,36 +69,36 @@ function OfferCard({
             {plan.name}
           </h2>
           <p className={`text-lg mb-6 ${isHighlight ? "text-background/70" : "text-muted"}`}>
-            {plan.tagline}
+            {text.tagline}
           </p>
 
           {/* Price */}
           <div className="mb-6">
             <div className="flex items-baseline gap-2">
               <span className={`text-5xl font-bold ${isHighlight ? "text-background" : ""}`}>
-                {plan.monthlyPrice.toLocaleString("fr-FR")} €
+                {eur(plan.monthlyPrice)}
               </span>
-              <span className={`text-lg ${isHighlight ? "text-background/60" : "text-muted"}`}>/mois</span>
+              <span className={`text-lg ${isHighlight ? "text-background/60" : "text-muted"}`}>{tr("/mois", "/month")}</span>
             </div>
             <p className={`text-sm mt-2 ${isHighlight ? "text-accent" : "text-accent"}`}>
-              +{plan.meetingFee} € / rendez-vous qualifié tenu
+              +{eur(plan.meetingFee)} / {tr("rendez-vous qualifié tenu", "qualified meeting held")}
             </p>
           </div>
 
           {/* SDR Capacity */}
           <div className={`p-4 rounded-xl mb-6 ${isHighlight ? "bg-background/10" : "bg-accent/5"}`}>
             <p className={`text-xl font-bold ${isHighlight ? "text-background" : "text-foreground"}`}>
-              {plan.sdrLabel}
+              {text.sdrLabel}
             </p>
             {hasTeamLead && (
               <p className={`text-sm mt-1 ${isHighlight ? "text-background/70" : "text-muted"}`}>
-                Supervision Team Lead incluse
+                {tr("Supervision Team Lead incluse", "Team Lead supervision included")}
               </p>
             )}
           </div>
 
           <p className={`mb-6 ${isHighlight ? "text-background/80" : "text-muted"}`}>
-            {plan.microcopy}
+            {text.microcopy}
           </p>
 
           <button
@@ -100,7 +110,7 @@ function OfferCard({
                 : "bg-foreground text-background hover:bg-foreground/90"
             }`}
           >
-            Parler de mon marché
+            {tr("Parler de mon marché", "Discuss my market")}
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -110,7 +120,7 @@ function OfferCard({
         {/* Right: Features */}
         <div>
           <p className={`text-xs font-semibold uppercase tracking-wider mb-4 ${isHighlight ? "text-background/50" : "text-muted"}`}>
-            Ce qui est inclus
+            {tr("Ce qui est inclus", "What's included")}
           </p>
           <ul className="space-y-3">
             {highlights.map((feature, i) => (
@@ -135,6 +145,7 @@ function OfferCard({
 }
 
 function ComparisonTable() {
+  const { isFr, tr } = useLang();
   return (
     <motion.div
       className="overflow-x-auto"
@@ -147,14 +158,14 @@ function ComparisonTable() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border">
-              <th className="text-left py-4 px-4 font-semibold">Fonctionnalité</th>
+              <th className="text-left py-4 px-4 font-semibold">{tr("Fonctionnalité", "Feature")}</th>
               <th className="text-center py-4 px-4 font-semibold">Starter</th>
               <th className="text-center py-4 px-4 font-semibold bg-accent/5 rounded-t-lg">Growth</th>
               <th className="text-center py-4 px-4 font-semibold">Scale</th>
             </tr>
           </thead>
           <tbody>
-            {COMPARISON_TABLE.map((row, i) => (
+            {(isFr ? COMPARISON_TABLE : COMPARISON_TABLE_EN).map((row, i) => (
               <tr key={i} className="border-b border-border/50">
                 <td className="py-3 px-4 text-muted">{row.feature}</td>
                 <td className="py-3 px-4 text-center">{renderCell(row.starter)}</td>
@@ -184,11 +195,12 @@ function renderCell(value: string | boolean) {
 }
 
 function PricingFAQ() {
+  const { isFr } = useLang();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div className="max-w-3xl mx-auto space-y-3">
-      {PRICING_FAQ.map((item, i) => (
+      {(isFr ? PRICING_FAQ : PRICING_FAQ_EN).map((item, i) => (
         <div key={i} className="border border-border rounded-lg overflow-hidden">
           <button
             type="button"
@@ -216,58 +228,59 @@ function PricingFAQ() {
 }
 
 export default function OffresPage() {
+  const { tr, eur } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
 
   const starterFeatures = [
-    "Définition de l'ICP",
-    "Recherche des entreprises cibles",
-    "Recherche des décideurs",
-    "Enrichissement des données",
+    tr("Définition de l'ICP", "ICP definition"),
+    tr("Recherche des entreprises cibles", "Target company research"),
+    tr("Recherche des décideurs", "Decision maker research"),
+    tr("Enrichissement des données", "Data enrichment"),
     "Cold Email",
-    "Prospection LinkedIn",
-    "Séquences outbound",
-    "Capacité SDR partagée",
-    "Qualification des prospects",
-    "Relances",
-    "Prise de rendez-vous",
-    "Reporting mensuel",
+    tr("Prospection LinkedIn", "LinkedIn prospecting"),
+    tr("Séquences outbound", "Outbound sequences"),
+    tr("Capacité SDR partagée", "Shared SDR capacity"),
+    tr("Qualification des prospects", "Prospect qualification"),
+    tr("Relances", "Follow-ups"),
+    tr("Prise de rendez-vous", "Meeting booking"),
+    tr("Reporting mensuel", "Monthly reporting"),
   ];
 
   const growthFeatures = [
-    "Tout le contenu Starter",
-    "1 SDR dédié à votre campagne",
-    "Stratégie multicanale complète",
+    tr("Tout le contenu Starter", "Everything in Starter"),
+    tr("1 SDR dédié à votre campagne", "1 SDR dedicated to your campaign"),
+    tr("Stratégie multicanale complète", "Full multichannel strategy"),
     "Cold Email + LinkedIn + Cold Calling",
-    "Data enrichment avancé",
-    "Personnalisation des campagnes",
-    "Scripts de prospection",
-    "Traitement des objections",
-    "Qualification commerciale",
-    "Booking des rendez-vous",
-    "Optimisation continue",
-    "Reporting hebdomadaire",
-    "Dashboard de performance",
-    "CRM setup & intégration",
+    tr("Data enrichment avancé", "Advanced data enrichment"),
+    tr("Personnalisation des campagnes", "Campaign personalization"),
+    tr("Scripts de prospection", "Prospecting scripts"),
+    tr("Traitement des objections", "Objection handling"),
+    tr("Qualification commerciale", "Sales qualification"),
+    tr("Booking des rendez-vous", "Meeting booking"),
+    tr("Optimisation continue", "Continuous optimization"),
+    tr("Reporting hebdomadaire", "Weekly reporting"),
+    tr("Dashboard de performance", "Performance dashboard"),
+    tr("CRM setup & intégration", "CRM setup & integration"),
   ];
 
   const scaleFeatures = [
-    "Tout le contenu Growth",
-    "2 SDR Senior dédiés",
-    "Supervision Team Lead",
-    "Plusieurs ICP",
-    "Plusieurs marchés",
-    "Campagnes multicanales avancées",
-    "Cold Calling intensif",
+    tr("Tout le contenu Growth", "Everything in Growth"),
+    tr("2 SDR Senior dédiés", "2 dedicated senior SDRs"),
+    tr("Supervision Team Lead", "Team Lead supervision"),
+    tr("Plusieurs ICP", "Several ICPs"),
+    tr("Plusieurs marchés", "Several markets"),
+    tr("Campagnes multicanales avancées", "Advanced multichannel campaigns"),
+    tr("Cold Calling intensif", "Intensive Cold Calling"),
     "Account-Based Prospecting",
-    "Automatisation avancée",
-    "IA pour recherche, segmentation et personnalisation",
+    tr("Automatisation avancée", "Advanced automation"),
+    tr("IA pour recherche, segmentation et personnalisation", "AI for research, segmentation and personalization"),
     "A/B Testing",
-    "Reporting avancé",
-    "Dashboard temps réel",
-    "Suivi des opportunités",
-    "Playbooks sectoriels",
-    "Support closing optionnel",
+    tr("Reporting avancé", "Advanced reporting"),
+    tr("Dashboard temps réel", "Real-time dashboard"),
+    tr("Suivi des opportunités", "Opportunity tracking"),
+    tr("Playbooks sectoriels", "Industry playbooks"),
+    tr("Support closing optionnel", "Optional closing support"),
   ];
 
   return (
@@ -282,13 +295,13 @@ export default function OffresPage() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-sm font-medium text-background/50 uppercase tracking-wider mb-4">
-              Tarifs transparents
+              {tr("Tarifs transparents", "Transparent pricing")}
             </p>
             <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6">
-              Choisissez la capacité outbound adaptée à votre ambition.
+              {tr("Choisissez la capacité outbound adaptée à votre ambition.", "Choose the outbound capacity that fits your ambition.")}
             </h1>
             <p className="text-lg text-background/70">
-              De la première campagne à une véritable équipe outbound dédiée.
+              {tr("De la première campagne à une véritable équipe outbound dédiée.", "From your first campaign to a real dedicated outbound team.")}
             </p>
 
             {/* Quick nav */}
@@ -298,21 +311,21 @@ export default function OffresPage() {
                 onClick={() => scrollTo("starter")}
                 className="px-4 py-2 rounded-lg bg-background/10 hover:bg-background/20 transition-colors"
               >
-                Starter · {PRICING_CONFIG.starter.monthlyPrice.toLocaleString("fr-FR")} €
+                Starter · {eur(PRICING_CONFIG.starter.monthlyPrice)}
               </button>
               <button
                 type="button"
                 onClick={() => scrollTo("growth")}
                 className="px-4 py-2 rounded-lg bg-accent hover:bg-accent/90 transition-colors"
               >
-                Growth · {PRICING_CONFIG.growth.monthlyPrice.toLocaleString("fr-FR")} €
+                Growth · {eur(PRICING_CONFIG.growth.monthlyPrice)}
               </button>
               <button
                 type="button"
                 onClick={() => scrollTo("scale")}
                 className="px-4 py-2 rounded-lg bg-background/10 hover:bg-background/20 transition-colors"
               >
-                Scale · {PRICING_CONFIG.scale.monthlyPrice.toLocaleString("fr-FR")} €
+                Scale · {eur(PRICING_CONFIG.scale.monthlyPrice)}
               </button>
             </div>
           </motion.div>
@@ -338,8 +351,8 @@ export default function OffresPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl font-semibold mb-4">Comparatif détaillé</h2>
-            <p className="text-muted">Toutes les fonctionnalités par formule.</p>
+            <h2 className="text-3xl font-semibold mb-4">{tr("Comparatif détaillé", "Detailed comparison")}</h2>
+            <p className="text-muted">{tr("Toutes les fonctionnalités par formule.", "All features by plan.")}</p>
           </motion.div>
           <ComparisonTable />
         </div>
@@ -355,29 +368,28 @@ export default function OffresPage() {
             transition={{ duration: 0.5 }}
           >
             <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-4">
-              PAS SÛR DE LA FORMULE ?
+              {tr("PAS SÛR DE LA FORMULE ?", "NOT SURE WHICH PLAN?")}
             </p>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
-              Votre meilleure formule dépend<br />
-              <span className="text-muted">de votre économie commerciale.</span>
+              {tr("Votre meilleure formule dépend", "Your best plan depends")}<br />
+              <span className="text-muted">{tr("de votre économie commerciale.", "on your sales economics.")}</span>
             </h2>
             <p className="text-lg text-muted mb-8 max-w-2xl mx-auto">
-              Votre panier moyen, votre marché, votre objectif de rendez-vous et votre capacité
-              de closing déterminent la formule adaptée.
+              {tr("Votre panier moyen, votre marché, votre objectif de rendez-vous et votre capacité de closing déterminent la formule adaptée.", "Your average deal size, your market, your meeting target and your closing capacity determine the right plan.")}
             </p>
             <Link
               href="/tools/budget-calculator"
               className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-all duration-200"
             >
-              Calculer ma meilleure formule
+              {tr("Calculer ma meilleure formule", "Calculate my best plan")}
               <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </Link>
             <p className="text-sm text-muted mt-4">
-              Besoin d&apos;aller plus loin ?{" "}
+              {tr("Besoin d'aller plus loin ?", "Want to go further?")}{" "}
               <Link href="/tools" className="text-accent hover:underline">
-                Découvrir tous nos outils →
+                {tr("Découvrir tous nos outils →", "Discover all our tools →")}
               </Link>
             </p>
           </motion.div>
@@ -394,7 +406,7 @@ export default function OffresPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl font-semibold mb-4">Questions fréquentes</h2>
+            <h2 className="text-3xl font-semibold mb-4">{tr("Questions fréquentes", "Frequently asked questions")}</h2>
           </motion.div>
           <PricingFAQ />
         </div>
@@ -410,14 +422,13 @@ export default function OffresPage() {
             transition={{ duration: 0.5 }}
           >
             <p className="text-sm font-medium text-background/50 uppercase tracking-wider mb-4">
-              Prêt à construire votre pipeline ?
+              {tr("Prêt à construire votre pipeline ?", "Ready to build your pipeline?")}
             </p>
             <h2 className="text-3xl md:text-4xl font-semibold mb-6">
-              Parlons de votre objectif commercial.
+              {tr("Parlons de votre objectif commercial.", "Let's talk about your sales target.")}
             </h2>
             <p className="text-lg text-background/70 max-w-2xl mx-auto mb-10">
-              En 30 minutes, nous analysons votre cible, votre panier moyen et vos objectifs
-              pour dimensionner la capacité outbound adaptée.
+              {tr("En 30 minutes, nous analysons votre cible, votre panier moyen et vos objectifs pour dimensionner la capacité outbound adaptée.", "In 30 minutes, we look at your target, your average deal size and your goals to size the right outbound capacity.")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
@@ -425,7 +436,7 @@ export default function OffresPage() {
                 onClick={openAssistant}
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-all duration-200"
               >
-                Parler de mon marché
+                {tr("Parler de mon marché", "Discuss my market")}
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -434,7 +445,7 @@ export default function OffresPage() {
                 href="/tools"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-background/10 text-background font-semibold rounded-lg hover:bg-background/20 transition-all duration-200"
               >
-                Utiliser les outils gratuits
+                {tr("Utiliser les outils gratuits", "Use the free tools")}
               </Link>
             </div>
             <p className="text-sm text-background/50 mt-6">

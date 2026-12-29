@@ -3,12 +3,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
+import { useLang } from "@/i18n/useLang";
 
 function openAssistant() {
   window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
 }
 
 export default function FinalCtaV2() {
+  const { tr } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -55,7 +57,7 @@ export default function FinalCtaV2() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            Let&apos;s Talk
+            {tr("Parlons-en", "Let's Talk")}
           </motion.p>
 
           {/* Main headline */}
@@ -65,7 +67,7 @@ export default function FinalCtaV2() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
-            Votre marché existe.
+            {tr("Votre marché existe.", "Your market exists.")}
           </motion.h2>
           <motion.h3
             className="mt-3 text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.15] text-background/50"
@@ -73,7 +75,7 @@ export default function FinalCtaV2() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Construisons ensemble le pipeline pour l&apos;atteindre.
+            {tr("Construisons ensemble le pipeline pour l'atteindre.", "Let's build the pipeline to reach it together.")}
           </motion.h3>
 
           {/* Description */}
@@ -83,8 +85,7 @@ export default function FinalCtaV2() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            En 30 minutes, nous analysons votre cible, votre panier moyen, votre organisation commerciale
-            et vos objectifs afin de voir quelle capacité outbound pourrait être pertinente.
+            {tr("En 30 minutes, nous analysons votre cible, votre panier moyen, votre organisation commerciale et vos objectifs afin de voir quelle capacité outbound pourrait être pertinente.", "In 30 minutes, we look at your target, your average deal size, your sales organization and your goals to see which outbound capacity could be relevant.")}
           </motion.p>
 
           {/* CTAs */}
@@ -99,7 +100,7 @@ export default function FinalCtaV2() {
               onClick={openAssistant}
               className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-accent text-white text-base font-semibold rounded-lg hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30 active:translate-y-0 transition-all duration-200"
             >
-              Parler de mon marché
+              {tr("Parler de mon marché", "Discuss my market")}
               <motion.svg
                 className="w-5 h-5"
                 fill="none"
@@ -116,7 +117,7 @@ export default function FinalCtaV2() {
               href="/offres"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-background/10 text-background text-base font-semibold rounded-lg hover:bg-background/20 transition-all duration-200"
             >
-              Voir les offres
+              {tr("Voir les offres", "See our offers")}
             </Link>
           </motion.div>
 

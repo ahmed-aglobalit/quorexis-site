@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useMemo } from "react";
 import { PRICING_CONFIG } from "../config/pricing";
+import { useLang } from "@/i18n/useLang";
 
 function openAssistant() {
   window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
@@ -21,6 +22,7 @@ interface BudgetCalculatorProps {
 }
 
 export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
+  const { tr, eur } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -47,21 +49,21 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
     // Recommendations
     const recommendations: string[] = [];
     if (conversionRate < 15) {
-      recommendations.push("Taux de conversion faible : travaillez la qualification des leads en amont.");
+      recommendations.push(tr("Taux de conversion faible : travaillez la qualification des leads en amont.", "Low conversion rate: work on lead qualification upstream."));
     }
     if (avgDealSize < 10000 && targetMeetings < 20) {
-      recommendations.push("Panier moyen modeste : augmentez le volume de RDV pour atteindre vos objectifs.");
+      recommendations.push(tr("Panier moyen modeste : augmentez le volume de RDV pour atteindre vos objectifs.", "Modest average deal size: increase the number of meetings to reach your goals."));
     }
     if (roi < 100) {
-      recommendations.push("ROI sous 100% : envisagez d'augmenter le panier moyen ou le taux de conversion.");
+      recommendations.push(tr("ROI sous 100% : envisagez d'augmenter le panier moyen ou le taux de conversion.", "ROI below 100%: consider increasing the average deal size or the conversion rate."));
     }
     if (roi > 500) {
-      recommendations.push("Potentiel élevé ! Ces chiffres supposent une exécution optimale.");
+      recommendations.push(tr("Potentiel élevé ! Ces chiffres supposent une exécution optimale.", "High potential! These figures assume optimal execution."));
     } else if (roi > 300) {
-      recommendations.push("Bon potentiel ROI — résultats conditionnés à la qualité d'exécution.");
+      recommendations.push(tr("Bon potentiel ROI — résultats conditionnés à la qualité d'exécution.", "Good ROI potential — results depend on the quality of execution."));
     }
     if (targetMeetings > 30 && plan !== "scale") {
-      recommendations.push("Volume élevé : le plan Scale vous offrira un meilleur accompagnement.");
+      recommendations.push(tr("Volume élevé : le plan Scale vous offrira un meilleur accompagnement.", "High volume: the Scale plan will give you better support."));
     }
 
     return {
@@ -76,7 +78,7 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
       costPerMeeting: Math.round(totalMonthly / targetMeetings),
       recommendations,
     };
-  }, [targetMeetings, avgDealSize, conversionRate]);
+  }, [targetMeetings, avgDealSize, conversionRate, tr]);
 
   const content = (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -88,7 +90,7 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
         transition={{ duration: 0.6, delay: 0.2 }}
       >
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-semibold">Vos objectifs</h3>
+          <h3 className="text-lg font-semibold">{tr("Vos objectifs", "Your goals")}</h3>
           {/* Mini ROI indicator */}
           <div className={`px-4 py-1.5 rounded-full text-sm font-semibold ${result.roi > 0 ? "bg-green-500/10 text-green-600" : "bg-orange-500/10 text-orange-600"}`}>
             ROI: {result.roi > 0 ? "+" : ""}{result.roi}%
@@ -98,7 +100,7 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
         {/* Target meetings */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-3">
-            <label htmlFor="targetMeetings" className="text-sm font-medium">Rendez-vous par mois</label>
+            <label htmlFor="targetMeetings" className="text-sm font-medium">{tr("Rendez-vous par mois", "Meetings per month")}</label>
             <span className="text-2xl font-semibold text-accent">{targetMeetings}</span>
           </div>
           <input
@@ -120,8 +122,8 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
         {/* Average deal size */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-3">
-            <label htmlFor="avgDealSize" className="text-sm font-medium">Panier moyen</label>
-            <span className="text-2xl font-semibold">{avgDealSize.toLocaleString()} €</span>
+            <label htmlFor="avgDealSize" className="text-sm font-medium">{tr("Panier moyen", "Average deal size")}</label>
+            <span className="text-2xl font-semibold">{eur(avgDealSize)}</span>
           </div>
           <input
             id="avgDealSize"
@@ -135,15 +137,15 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
             className="w-full h-2 bg-foreground/10 rounded-lg appearance-none cursor-pointer accent-accent"
           />
           <div className="flex justify-between text-xs text-muted mt-1">
-            <span>5K €</span>
-            <span>100K €</span>
+            <span>{tr("5K €", "€5K")}</span>
+            <span>{tr("100K €", "€100K")}</span>
           </div>
         </div>
 
         {/* Conversion rate */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-3">
-            <label htmlFor="conversionRate" className="text-sm font-medium">Taux de conversion RDV → Deal</label>
+            <label htmlFor="conversionRate" className="text-sm font-medium">{tr("Taux de conversion RDV → Deal", "Meeting → Deal conversion rate")}</label>
             <span className="text-2xl font-semibold">{conversionRate}%</span>
           </div>
           <input
@@ -166,21 +168,21 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
         {/* Mini summary */}
         <div className="grid grid-cols-3 gap-3 p-4 bg-foreground/[0.02] rounded-xl border border-border">
           <div className="text-center">
-            <p className="text-xs text-muted">Deals/mois</p>
+            <p className="text-xs text-muted">{tr("Deals/mois", "Deals/month")}</p>
             <p className="text-base font-semibold">{result.expectedDeals}</p>
           </div>
           <div className="text-center border-x border-border">
-            <p className="text-xs text-muted">CA potentiel</p>
-            <p className="text-base font-semibold">{(result.expectedRevenue / 1000).toFixed(0)}K €</p>
+            <p className="text-xs text-muted">{tr("CA potentiel", "Potential revenue")}</p>
+            <p className="text-base font-semibold">{eur(`${(result.expectedRevenue / 1000).toFixed(0)}K`)}</p>
           </div>
           <div className="text-center">
-            <p className="text-xs text-muted">Coût/RDV</p>
-            <p className="text-base font-semibold">{result.costPerMeeting} €</p>
+            <p className="text-xs text-muted">{tr("Coût/RDV", "Cost/meeting")}</p>
+            <p className="text-base font-semibold">{eur(result.costPerMeeting)}</p>
           </div>
         </div>
 
         <p className="text-xs text-muted mt-3">
-          * Estimation indicative. Les résultats dépendent de votre marché et exécution.
+          {tr("* Estimation indicative. Les résultats dépendent de votre marché et exécution.", "* Indicative estimate. Results depend on your market and execution.")}
         </p>
       </motion.div>
 
@@ -195,23 +197,23 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
         <div className="bg-background border border-border rounded-2xl overflow-hidden">
           {/* Plan header */}
           <div className="bg-accent text-white px-6 py-4">
-            <p className="text-sm font-medium text-white/70">Plan recommandé</p>
+            <p className="text-sm font-medium text-white/70">{tr("Plan recommandé", "Recommended plan")}</p>
             <p className="text-2xl font-semibold">{result.plan}</p>
           </div>
 
           {/* Cost breakdown */}
           <div className="px-6 py-4 space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-muted">Abonnement {result.plan}</span>
-              <span className="font-mono text-base">{result.monthlyBase.toLocaleString()} €</span>
+              <span className="text-muted">{tr(`Abonnement ${result.plan}`, `${result.plan} subscription`)}</span>
+              <span className="font-mono text-base">{eur(result.monthlyBase)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-muted">Bonus RDV ({targetMeetings} × {MEETING_BONUS}€)</span>
-              <span className="font-mono text-base">{result.meetingsBonus.toLocaleString()} €</span>
+              <span className="text-muted">{tr(`Bonus RDV (${targetMeetings} × ${MEETING_BONUS}€)`, `Meeting bonus (${targetMeetings} × €${MEETING_BONUS})`)}</span>
+              <span className="font-mono text-base">{eur(result.meetingsBonus)}</span>
             </div>
             <div className="border-t border-border pt-3 flex justify-between items-center">
-              <span className="font-semibold">Total mensuel</span>
-              <span className="text-2xl font-semibold text-accent">{result.totalMonthly.toLocaleString()} €</span>
+              <span className="font-semibold">{tr("Total mensuel", "Monthly total")}</span>
+              <span className="text-2xl font-semibold text-accent">{eur(result.totalMonthly)}</span>
             </div>
           </div>
 
@@ -219,21 +221,21 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
           <div className="border-t border-border px-6 py-4 bg-foreground/[0.01]">
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div className="p-3 rounded-xl bg-background border border-border text-center">
-                <p className="text-xs text-muted">Deals/mois</p>
+                <p className="text-xs text-muted">{tr("Deals/mois", "Deals/month")}</p>
                 <p className="text-xl font-semibold">{result.expectedDeals}</p>
               </div>
               <div className="p-3 rounded-xl bg-background border border-border text-center">
-                <p className="text-xs text-muted">CA potentiel</p>
-                <p className="text-xl font-semibold">{(result.expectedRevenue / 1000).toFixed(0)}K €</p>
+                <p className="text-xs text-muted">{tr("CA potentiel", "Potential revenue")}</p>
+                <p className="text-xl font-semibold">{eur(`${(result.expectedRevenue / 1000).toFixed(0)}K`)}</p>
               </div>
             </div>
 
             <div className={`p-4 rounded-xl text-center ${result.roi > 0 ? "bg-green-500/10 border border-green-500/20" : "bg-orange-500/10 border border-orange-500/20"}`}>
-              <p className="text-xs text-muted">ROI estimé (conservateur)</p>
+              <p className="text-xs text-muted">{tr("ROI estimé (conservateur)", "Estimated ROI (conservative)")}</p>
               <p className={`text-3xl font-bold ${result.roi > 0 ? "text-green-600" : "text-orange-600"}`}>
                 {result.roi > 0 ? "+" : ""}{result.roi}%
               </p>
-              <p className="text-xs text-muted mt-1">Basé sur 40% du CA théorique</p>
+              <p className="text-xs text-muted mt-1">{tr("Basé sur 40% du CA théorique", "Based on 40% of theoretical revenue")}</p>
             </div>
 
             {/* Recommendations inside card */}
@@ -250,7 +252,7 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
               className="w-full mt-4 py-3 bg-foreground text-background font-semibold rounded-lg hover:bg-foreground/90 transition-colors"
               whileTap={{ scale: 0.98 }}
             >
-              Discuter de mon projet →
+              {tr("Discuter de mon projet →", "Discuss my project →")}
             </motion.button>
           </div>
         </div>
@@ -272,13 +274,13 @@ export function BudgetCalculator({ embedded = false }: BudgetCalculatorProps) {
           transition={{ duration: 0.6 }}
         >
           <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">
-            Outil gratuit
+            {tr("Outil gratuit", "Free tool")}
           </p>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight">
-            Estimez votre budget outbound
+            {tr("Estimez votre budget outbound", "Estimate your outbound budget")}
           </h2>
           <p className="mt-3 text-muted max-w-xl mx-auto">
-            Calculez le coût et le ROI potentiel de votre campagne en 30 secondes.
+            {tr("Calculez le coût et le ROI potentiel de votre campagne en 30 secondes.", "Calculate the cost and potential ROI of your campaign in 30 seconds.")}
           </p>
         </motion.div>
         {content}

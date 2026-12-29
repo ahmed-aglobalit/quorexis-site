@@ -2,24 +2,28 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const GOOD_FIT = [
-  "Vous vendez un produit ou service B2B à valeur significative",
-  "Votre marché cible est identifiable (industrie, taille, persona)",
-  "Il existe suffisamment de comptes cibles à prospecter",
-  "Vous avez une équipe capable de closer les opportunités",
-  "Vous cherchez un pipeline régulier et prévisible",
+const getGoodFit = (tr: Tr) => [
+  tr("Vous vendez un produit ou service B2B à valeur significative", "You sell a B2B product or service of significant value"),
+  tr("Votre marché cible est identifiable (industrie, taille, persona)", "Your target market is identifiable (industry, size, persona)"),
+  tr("Il existe suffisamment de comptes cibles à prospecter", "There are enough target accounts to prospect"),
+  tr("Vous avez une équipe capable de closer les opportunités", "You have a team able to close opportunities"),
+  tr("Vous cherchez un pipeline régulier et prévisible", "You want a steady, predictable pipeline"),
 ];
 
-const NOT_FIT = [
-  "Votre offre n'est pas encore commercialisable",
-  "Votre panier moyen ne justifie pas une prospection humaine",
-  "Votre marché est extrêmement limité (moins de 500 comptes)",
-  "Vous cherchez uniquement le volume d'appels le moins cher",
-  "Personne chez vous ne peut traiter les opportunités générées",
+const getNotFit = (tr: Tr) => [
+  tr("Votre offre n'est pas encore commercialisable", "Your offer isn't ready to be sold yet"),
+  tr("Votre panier moyen ne justifie pas une prospection humaine", "Your average deal size doesn't justify human prospecting"),
+  tr("Votre marché est extrêmement limité (moins de 500 comptes)", "Your market is extremely limited (fewer than 500 accounts)"),
+  tr("Vous cherchez uniquement le volume d'appels le moins cher", "You only want the cheapest call volume"),
+  tr("Personne chez vous ne peut traiter les opportunités générées", "No one on your side can handle the opportunities generated"),
 ];
 
 export default function FitNotFit() {
+  const { tr } = useLang();
+  const GOOD_FIT = getGoodFit(tr);
+  const NOT_FIT = getNotFit(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -36,7 +40,7 @@ export default function FitNotFit() {
             Qualification
           </p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
-            Est-ce que Quorexis est fait pour vous ?
+            {tr("Est-ce que Quorexis est fait pour vous ?", "Is Quorexis right for you?")}
           </h2>
         </motion.div>
 
@@ -54,7 +58,7 @@ export default function FitNotFit() {
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold">Quorexis fonctionne bien si...</h3>
+              <h3 className="text-xl font-semibold">{tr("Quorexis fonctionne bien si...", "Quorexis works well if...")}</h3>
             </div>
             <ul className="space-y-4">
               {GOOD_FIT.map((item) => (
@@ -82,7 +86,7 @@ export default function FitNotFit() {
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold">Ce n&apos;est probablement pas pour vous si...</h3>
+              <h3 className="text-xl font-semibold">{tr("Ce n'est probablement pas pour vous si...", "It's probably not for you if...")}</h3>
             </div>
             <ul className="space-y-4">
               {NOT_FIT.map((item) => (
@@ -104,8 +108,7 @@ export default function FitNotFit() {
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          Nous ne prenons pas tous les projets. Nous préférons travailler avec des entreprises
-          où notre méthode a du sens économiquement.
+          {tr("Nous ne prenons pas tous les projets. Nous préférons travailler avec des entreprises où notre méthode a du sens économiquement.", "We don't take on every project. We prefer to work with companies where our method makes economic sense.")}
         </motion.p>
       </div>
     </section>

@@ -6,22 +6,47 @@ const openai = new OpenAI({
 });
 
 export async function POST(request: NextRequest) {
+  let isEn = false;
+
   try {
-    const { type, data } = await request.json();
+    const { type, data, locale } = await request.json();
+    isEn = locale === "en";
 
     if (!process.env.OPENAI_API_KEY) {
       return NextResponse.json(
-        { error: "OpenAI API key not configured" },
+        { error: isEn ? "OpenAI API key not configured" : "Clé API OpenAI non configurée" },
         { status: 500 }
       );
     }
 
     let prompt = "";
-    let systemPrompt = "Tu es un expert en prospection B2B et en copywriting commercial. Réponds toujours en français.";
+    let systemPrompt = isEn
+      ? "You are an expert in B2B prospecting and sales copywriting. Always answer in English."
+      : "Tu es un expert en prospection B2B et en copywriting commercial. Réponds toujours en français.";
 
     switch (type) {
       case "cold-email":
-        prompt = `Génère un cold email B2B personnalisé avec ces paramètres :
+        prompt = isEn
+          ? `Write a personalized B2B cold email with these parameters:
+- Target industry: ${data.industry}
+- Main pain point: ${data.painPoint}
+- Tone: ${data.tone}
+- Value proposition: ${data.valueProposition || "generating qualified leads"}
+
+The email must:
+- Be short (150 words max)
+- Have a catchy subject line
+- Open with a personalized hook
+- Mention the pain point
+- Offer clear value
+- End with a simple CTA (asking for a call)
+- Use the variables {first name}, {company} where appropriate
+
+Response format:
+SUBJECT: [the email subject line]
+
+[The body of the email]`
+          : `Génère un cold email B2B personnalisé avec ces paramètres :
 - Industrie cible : ${data.industry}
 - Pain point principal : ${data.painPoint}
 - Ton souhaité : ${data.tone}
@@ -43,8 +68,28 @@ OBJET: [l'objet de l'email]
         break;
 
       case "subject-line":
-        systemPrompt = "Tu es un expert en email marketing B2B. Analyse les objets d'email et donne des recommandations précises.";
-        prompt = `Analyse cet objet d'email pour du cold emailing B2B :
+        systemPrompt = isEn
+          ? "You are an expert in B2B email marketing. Analyze email subject lines and give precise recommendations. Always answer in English."
+          : "Tu es un expert en email marketing B2B. Analyse les objets d'email et donne des recommandations précises.";
+        prompt = isEn
+          ? `Analyze this subject line for B2B cold emailing:
+"${data.subject}"
+
+Give:
+1. A score out of 100 with its justification
+2. 3 strengths (if applicable)
+3. 3 points to improve (if applicable)
+4. 3 optimized alternative subject lines
+
+Strict JSON format:
+{
+  "score": number,
+  "analysis": "string",
+  "strengths": ["string"],
+  "improvements": ["string"],
+  "alternatives": ["string", "string", "string"]
+}`
+          : `Analyse cet objet d'email pour du cold emailing B2B :
 "${data.subject}"
 
 Donne :
@@ -64,7 +109,22 @@ Format JSON strict :
         break;
 
       case "call-script":
-        prompt = `Génère un script d'appel téléphonique B2B avec ces paramètres :
+        prompt = isEn
+          ? `Write a B2B phone call script with these parameters:
+- Context: ${data.context}
+- Objective: ${data.objective}
+- Target industry: ${data.industry || "General B2B"}
+- Value proposition: ${data.valueProposition || "generating qualified leads"}
+
+The script must include:
+1. OPENING (15 sec): How to introduce yourself and catch their attention
+2. QUALIFICATION (30 sec): 2-3 questions to qualify the need
+3. PITCH (30 sec): Presentation of the value
+4. OBJECTIONS: 3 answers to common objections
+5. CLOSE: How to conclude and get a commitment
+
+Use {first name} and {company} as variables.`
+          : `Génère un script d'appel téléphonique B2B avec ces paramètres :
 - Contexte : ${data.context}
 - Objectif : ${data.objective}
 - Industrie cible : ${data.industry || "B2B général"}
@@ -81,7 +141,29 @@ Utilise {prénom} et {entreprise} comme variables.`;
         break;
 
       case "icp-analysis":
-        prompt = `Analyse ce profil client idéal (ICP) et donne des recommandations :
+        prompt = isEn
+          ? `Analyze this ideal customer profile (ICP) and give recommendations:
+- Company sizes: ${data.sizes?.join(", ") || "not specified"}
+- Industries: ${data.industries?.join(", ") || "not specified"}
+- Geographies: ${data.geos?.join(", ") || "not specified"}
+- Target decision makers: ${data.decisionMakers?.join(", ") || "not specified"}
+- Minimum revenue: ${data.minRevenue || "not specified"}
+
+Give:
+1. An assessment of how relevant the ICP is (score /100)
+2. 3 recommendations to refine the targeting
+3. 3 additional criteria to consider
+4. An estimate of the market potential (qualitative)
+
+JSON format:
+{
+  "score": number,
+  "evaluation": "string",
+  "recommendations": ["string"],
+  "additionalCriteria": ["string"],
+  "marketPotential": "string"
+}`
+          : `Analyse ce profil client idéal (ICP) et donne des recommandations :
 - Tailles d'entreprise : ${data.sizes?.join(", ") || "non spécifié"}
 - Industries : ${data.industries?.join(", ") || "non spécifié"}
 - Zones géographiques : ${data.geos?.join(", ") || "non spécifié"}
@@ -144,13 +226,17 @@ Format JSON :
     const isQuotaError = errorMessage.includes("quota") || errorMessage.includes("insufficient");
     const isAuthError = errorMessage.includes("auth") || errorMessage.includes("API key");
 
-    let userMessage = "Erreur lors de la génération.";
+    let userMessage: string;
     if (isQuotaError) {
-      userMessage = "Quota OpenAI épuisé. Ajoutez du crédit sur platform.openai.com";
+      userMessage = isEn
+        ? "OpenAI quota exhausted. Add credit on platform.openai.com"
+        : "Quota OpenAI épuisé. Ajoutez du crédit sur platform.openai.com";
     } else if (isAuthError) {
-      userMessage = "Clé API OpenAI invalide ou non configurée.";
+      userMessage = isEn
+        ? "OpenAI API key invalid or not configured."
+        : "Clé API OpenAI invalide ou non configurée.";
     } else {
-      userMessage = `Erreur: ${errorMessage}`;
+      userMessage = `${isEn ? "Error" : "Erreur"}: ${errorMessage}`;
     }
 
     return NextResponse.json(

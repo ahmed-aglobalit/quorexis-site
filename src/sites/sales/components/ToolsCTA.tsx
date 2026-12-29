@@ -3,14 +3,17 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const TOOLS_PREVIEW = [
-  { name: "Pipeline Calculator", desc: "Estimez votre capacité", icon: "📊" },
-  { name: "ICP Builder", desc: "Définissez votre cible", icon: "🎯" },
-  { name: "Cold Email Generator", desc: "Créez vos emails", icon: "✉️" },
+const getToolsPreview = (tr: Tr) => [
+  { name: "Pipeline Calculator", desc: tr("Estimez votre capacité", "Estimate your capacity"), icon: "📊" },
+  { name: "ICP Builder", desc: tr("Définissez votre cible", "Define your target"), icon: "🎯" },
+  { name: "Cold Email Generator", desc: tr("Créez vos emails", "Create your emails"), icon: "✉️" },
 ];
 
 export default function ToolsCTA() {
+  const { tr } = useLang();
+  const TOOLS_PREVIEW = getToolsPreview(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -24,11 +27,11 @@ export default function ToolsCTA() {
           transition={{ duration: 0.5 }}
         >
           <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">
-            Besoin de préparer ?
+            {tr("Besoin de préparer ?", "Need to prepare?")}
           </p>
           <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
-            Nos outils gratuits pour structurer<br />
-            <span className="text-muted">votre stratégie outbound.</span>
+            {tr("Nos outils gratuits pour structurer", "Our free tools to structure")}<br />
+            <span className="text-muted">{tr("votre stratégie outbound.", "your outbound strategy.")}</span>
           </h2>
         </motion.div>
 
@@ -58,7 +61,7 @@ export default function ToolsCTA() {
             href="/tools"
             className="group inline-flex items-center gap-2 text-accent font-semibold hover:underline"
           >
-            Découvrir tous nos outils gratuits
+            {tr("Découvrir tous nos outils gratuits", "Discover all our free tools")}
             <svg
               className="w-4 h-4 transition-transform group-hover:translate-x-1"
               fill="none"

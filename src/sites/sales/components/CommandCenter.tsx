@@ -2,8 +2,10 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
 function CountUp({ end, duration = 2, prefix = "", suffix = "" }: { end: number; duration?: number; prefix?: string; suffix?: string }) {
+  const { num } = useLang();
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
@@ -20,23 +22,23 @@ function CountUp({ end, duration = 2, prefix = "", suffix = "" }: { end: number;
     requestAnimationFrame(animate);
   }, [isInView, end, duration]);
 
-  return <span ref={ref}>{prefix}{count.toLocaleString()}{suffix}</span>;
+  return <span ref={ref}>{prefix}{num(count)}{suffix}</span>;
 }
 
-const FUNNEL_DATA = [
-  { label: "Comptes", value: 2418, color: "bg-foreground/10" },
+const getFunnelData = (tr: Tr) => [
+  { label: tr("Comptes", "Accounts"), value: 2418, color: "bg-foreground/10" },
   { label: "Contacts", value: 1832, color: "bg-foreground/20" },
-  { label: "Réponses", value: 326, color: "bg-foreground/30" },
+  { label: tr("Réponses", "Replies"), value: 326, color: "bg-foreground/30" },
   { label: "Conversations", value: 142, color: "bg-foreground/40" },
-  { label: "Qualifiés", value: 72, color: "bg-accent/50" },
-  { label: "RDV", value: 31, color: "bg-accent/70" },
-  { label: "Opportunités", value: 11, color: "bg-accent" },
+  { label: tr("Qualifiés", "Qualified"), value: 72, color: "bg-accent/50" },
+  { label: tr("RDV", "Meetings"), value: 31, color: "bg-accent/70" },
+  { label: tr("Opportunités", "Opportunities"), value: 11, color: "bg-accent" },
 ];
 
-const CHANNEL_DATA = [
+const getChannelData = (tr: Tr) => [
   { channel: "Email", sent: 4847, replies: 218, rate: "4.5%" },
   { channel: "LinkedIn", sent: 1832, replies: 89, rate: "4.9%" },
-  { channel: "Phone", calls: 412, connected: 127, rate: "31%" },
+  { channel: tr("Téléphone", "Phone"), calls: 412, connected: 127, rate: "31%" },
 ];
 
 const MEETINGS = [
@@ -46,6 +48,9 @@ const MEETINGS = [
 ];
 
 export default function CommandCenter() {
+  const { tr, num } = useLang();
+  const FUNNEL_DATA = getFunnelData(tr);
+  const CHANNEL_DATA = getChannelData(tr);
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
@@ -71,10 +76,10 @@ export default function CommandCenter() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Votre Centre de Contrôle Outbound</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">{tr("Votre Centre de Contrôle Outbound", "Your Outbound Control Room")}</p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight">
-            Visibilité totale.<br />
-            <span className="text-muted">Contrôle en temps réel.</span>
+            {tr("Visibilité totale.", "Full visibility.")}<br />
+            <span className="text-muted">{tr("Contrôle en temps réel.", "Real-time control.")}</span>
           </h2>
         </motion.div>
 
@@ -89,27 +94,27 @@ export default function CommandCenter() {
           <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-border bg-foreground/[0.02]">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 bg-amber-100 text-amber-700 rounded">Exemple</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 bg-amber-100 text-amber-700 rounded">{tr("Exemple", "Example")}</span>
               </div>
               <div className="h-4 w-px bg-border" />
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted">Campagne :</span>
-                <span className="text-xs font-medium px-2 py-1 bg-foreground/5 rounded">France — Services IT — CTO</span>
+                <span className="text-xs text-muted">{tr("Campagne :", "Campaign:")}</span>
+                <span className="text-xs font-medium px-2 py-1 bg-foreground/5 rounded">{tr("France — Services IT — CTO", "France — IT Services — CTO")}</span>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-muted">Période :</span>
-              <span className="text-xs font-medium px-2 py-1 bg-foreground/5 rounded">30 derniers jours</span>
+              <span className="text-xs text-muted">{tr("Période :", "Period:")}</span>
+              <span className="text-xs font-medium px-2 py-1 bg-foreground/5 rounded">{tr("30 derniers jours", "Last 30 days")}</span>
             </div>
           </div>
 
           {/* KPIs */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
             {[
-              { label: "Comptes ciblés", value: 2418 },
-              { label: "Contacts atteints", value: 1832 },
+              { label: tr("Comptes ciblés", "Accounts targeted"), value: 2418 },
+              { label: tr("Contacts atteints", "Contacts reached"), value: 1832 },
               { label: "Conversations", value: 142 },
-              { label: "RDV obtenus", value: 31 },
+              { label: tr("RDV obtenus", "Meetings booked"), value: 31 },
             ].map((kpi, i) => (
               <motion.div
                 key={kpi.label}
@@ -130,7 +135,7 @@ export default function CommandCenter() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-border">
             {/* Funnel */}
             <div className="lg:col-span-2 bg-background p-6">
-              <p className="text-xs text-muted uppercase tracking-wider mb-6">Entonnoir Pipeline</p>
+              <p className="text-xs text-muted uppercase tracking-wider mb-6">{tr("Entonnoir Pipeline", "Pipeline funnel")}</p>
               <div className="space-y-3">
                 {FUNNEL_DATA.map((stage, i) => {
                   const width = (stage.value / FUNNEL_DATA[0].value) * 100;
@@ -150,7 +155,7 @@ export default function CommandCenter() {
                           animate={isInView ? { width: `${width}%` } : {}}
                           transition={{ duration: 0.8, delay: 0.6 + i * 0.1 }}
                         >
-                          <span className="text-xs font-mono font-medium">{stage.value.toLocaleString()}</span>
+                          <span className="text-xs font-mono font-medium">{num(stage.value)}</span>
                         </motion.div>
                       </div>
                     </motion.div>
@@ -161,7 +166,7 @@ export default function CommandCenter() {
               {/* Pipeline value */}
               <div className="mt-8 pt-6 border-t border-border">
                 <div className="flex items-baseline gap-4">
-                  <span className="text-xs text-muted uppercase tracking-wider">Pipeline généré</span>
+                  <span className="text-xs text-muted uppercase tracking-wider">{tr("Pipeline généré", "Pipeline generated")}</span>
                   <span className="text-3xl font-semibold text-green-500 font-mono">
                     €<CountUp end={228} suffix="K" />
                   </span>
@@ -173,7 +178,7 @@ export default function CommandCenter() {
             <div className="bg-background">
               {/* Channel breakdown */}
               <div className="p-6 border-b border-border">
-                <p className="text-xs text-muted uppercase tracking-wider mb-4">Performance par canal</p>
+                <p className="text-xs text-muted uppercase tracking-wider mb-4">{tr("Performance par canal", "Performance by channel")}</p>
                 <div className="space-y-4">
                   {CHANNEL_DATA.map((ch) => (
                     <div key={ch.channel} className="flex items-center justify-between">
@@ -186,7 +191,7 @@ export default function CommandCenter() {
 
               {/* Today's meetings */}
               <div className="p-6">
-                <p className="text-xs text-muted uppercase tracking-wider mb-4">RDV du jour</p>
+                <p className="text-xs text-muted uppercase tracking-wider mb-4">{tr("RDV du jour", "Today's meetings")}</p>
                 <div className="space-y-3">
                   {MEETINGS.map((meeting) => (
                     <div key={meeting.time} className="flex items-center gap-3 p-3 rounded-lg bg-foreground/[0.02] border border-border">
@@ -205,7 +210,7 @@ export default function CommandCenter() {
 
           {/* Footer */}
           <div className="px-6 py-3 border-t border-border bg-foreground/[0.02]">
-            <p className="text-xs text-muted text-center">Campagne exemple - Interface démonstrative</p>
+            <p className="text-xs text-muted text-center">{tr("Campagne exemple - Interface démonstrative", "Sample campaign - Demo interface")}</p>
           </div>
         </motion.div>
       </div>

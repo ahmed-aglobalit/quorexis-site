@@ -95,7 +95,7 @@ export default async function SolutionPage({
 
             <div className="mt-12">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-muted mb-6">
-                Capabilities
+                {locale === "fr" ? "Ce que nous faisons" : "Capabilities"}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {capabilities.map((cap, i) => (

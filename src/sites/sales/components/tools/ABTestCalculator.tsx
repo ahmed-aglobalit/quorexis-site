@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import { useLang } from "@/i18n/useLang";
 
 function calculateSignificance(
   visitorsA: number,
@@ -42,6 +43,7 @@ function calculateSignificance(
 }
 
 export function ABTestCalculator() {
+  const { tr } = useLang();
   const [visitorsA, setVisitorsA] = useState(1000);
   const [conversionsA, setConversionsA] = useState(50);
   const [visitorsB, setVisitorsB] = useState(1000);
@@ -57,18 +59,18 @@ export function ABTestCalculator() {
   return (
     <div className="bg-background border border-border rounded-2xl p-6 md:p-8">
       <h3 className="text-xl font-semibold mb-2">A/B Test Calculator</h3>
-      <p className="text-sm text-muted mb-6">Calculez la significativité statistique de vos tests.</p>
+      <p className="text-sm text-muted mb-6">{tr("Calculez la significativité statistique de vos tests.", "Calculate the statistical significance of your tests.")}</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         {/* Variant A */}
         <div className="p-4 rounded-xl bg-foreground/[0.02] border border-border">
           <h4 className="font-semibold mb-4 flex items-center gap-2">
             <span className="w-6 h-6 rounded bg-blue-500 text-white text-sm flex items-center justify-center">A</span>
-            Variante A (Contrôle)
+            {tr("Variante A (Contrôle)", "Variant A (Control)")}
           </h4>
           <div className="space-y-4">
             <div>
-              <label className="text-sm text-muted mb-1 block">Visiteurs / Emails envoyés</label>
+              <label className="text-sm text-muted mb-1 block">{tr("Visiteurs / Emails envoyés", "Visitors / Emails sent")}</label>
               <input
                 type="number"
                 min={0}
@@ -78,7 +80,7 @@ export function ABTestCalculator() {
               />
             </div>
             <div>
-              <label className="text-sm text-muted mb-1 block">Conversions / Réponses</label>
+              <label className="text-sm text-muted mb-1 block">{tr("Conversions / Réponses", "Conversions / Replies")}</label>
               <input
                 type="number"
                 min={0}
@@ -89,7 +91,7 @@ export function ABTestCalculator() {
               />
             </div>
             <div className="pt-2 border-t border-border">
-              <p className="text-sm text-muted">Taux de conversion</p>
+              <p className="text-sm text-muted">{tr("Taux de conversion", "Conversion rate")}</p>
               <p className="text-2xl font-bold">{rateA}%</p>
             </div>
           </div>
@@ -99,11 +101,11 @@ export function ABTestCalculator() {
         <div className="p-4 rounded-xl bg-foreground/[0.02] border border-border">
           <h4 className="font-semibold mb-4 flex items-center gap-2">
             <span className="w-6 h-6 rounded bg-green-500 text-white text-sm flex items-center justify-center">B</span>
-            Variante B (Test)
+            {tr("Variante B (Test)", "Variant B (Test)")}
           </h4>
           <div className="space-y-4">
             <div>
-              <label className="text-sm text-muted mb-1 block">Visiteurs / Emails envoyés</label>
+              <label className="text-sm text-muted mb-1 block">{tr("Visiteurs / Emails envoyés", "Visitors / Emails sent")}</label>
               <input
                 type="number"
                 min={0}
@@ -113,7 +115,7 @@ export function ABTestCalculator() {
               />
             </div>
             <div>
-              <label className="text-sm text-muted mb-1 block">Conversions / Réponses</label>
+              <label className="text-sm text-muted mb-1 block">{tr("Conversions / Réponses", "Conversions / Replies")}</label>
               <input
                 type="number"
                 min={0}
@@ -124,7 +126,7 @@ export function ABTestCalculator() {
               />
             </div>
             <div className="pt-2 border-t border-border">
-              <p className="text-sm text-muted">Taux de conversion</p>
+              <p className="text-sm text-muted">{tr("Taux de conversion", "Conversion rate")}</p>
               <p className="text-2xl font-bold">{rateB}%</p>
             </div>
           </div>
@@ -143,19 +145,19 @@ export function ABTestCalculator() {
       >
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div>
-            <p className="text-sm text-muted mb-1">Confiance</p>
+            <p className="text-sm text-muted mb-1">{tr("Confiance", "Confidence")}</p>
             <p className={`text-3xl font-bold ${result.confidence >= 95 ? "text-green-500" : "text-yellow-500"}`}>
               {result.confidence}%
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted mb-1">Significatif ?</p>
+            <p className="text-sm text-muted mb-1">{tr("Significatif ?", "Significant?")}</p>
             <p className={`text-3xl font-bold ${result.significant ? "text-green-500" : "text-yellow-500"}`}>
-              {result.significant ? "Oui" : "Non"}
+              {result.significant ? tr("Oui", "Yes") : tr("Non", "No")}
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted mb-1">Gagnant</p>
+            <p className="text-sm text-muted mb-1">{tr("Gagnant", "Winner")}</p>
             <p className="text-3xl font-bold">
               {result.winner || "—"}
             </p>
@@ -172,11 +174,11 @@ export function ABTestCalculator() {
           <p className="text-sm text-center">
             {result.significant ? (
               <>
-                <span className="text-green-600 font-medium">Test concluant !</span> La variante {result.winner} est statistiquement meilleure avec {result.confidence}% de confiance.
+                <span className="text-green-600 font-medium">{tr("Test concluant !", "Conclusive test!")}</span> {tr("La variante", "Variant")} {result.winner} {tr("est statistiquement meilleure avec", "is statistically better, with")} {result.confidence}{tr("% de confiance.", "% confidence.")}
               </>
             ) : (
               <>
-                <span className="text-yellow-600 font-medium">Pas encore concluant.</span> Continuez le test pour atteindre 95% de confiance.
+                <span className="text-yellow-600 font-medium">{tr("Pas encore concluant.", "Not conclusive yet.")}</span> {tr("Continuez le test pour atteindre 95% de confiance.", "Keep the test running to reach 95% confidence.")}
               </>
             )}
           </p>

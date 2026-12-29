@@ -53,7 +53,7 @@ export default async function MethodPage({
       <section className="pt-32 md:pt-40 pb-24 md:pb-32">
         <div className="mx-auto max-w-[1200px] px-6 md:px-20">
           <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">
-            THE QUOREXIS METHOD
+            {locale === "fr" ? "LA MÉTHODE QUOREXIS" : "THE QUOREXIS METHOD"}
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1]">
             {locale === "fr" ? "Une méthode structurée." : "A Structured Method."}

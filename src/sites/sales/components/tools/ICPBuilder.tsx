@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useLang, type Tr } from "@/i18n/useLang";
 
 const COMPANY_SIZES = [
   { label: "1-10", value: "1-10", tam: 500000 },
@@ -11,33 +12,37 @@ const COMPANY_SIZES = [
   { label: "500+", value: "500+", tam: 10000 },
 ];
 
-const INDUSTRIES = [
+const getIndustries = (tr: Tr) => [
   { label: "SaaS / Tech", value: "saas", multiplier: 1.2 },
-  { label: "Services B2B", value: "services", multiplier: 1.0 },
+  { label: tr("Services B2B", "B2B Services"), value: "services", multiplier: 1.0 },
   { label: "E-commerce", value: "ecommerce", multiplier: 0.9 },
-  { label: "Industrie", value: "industry", multiplier: 0.8 },
+  { label: tr("Industrie", "Industry"), value: "industry", multiplier: 0.8 },
   { label: "Finance", value: "finance", multiplier: 1.1 },
-  { label: "Santé", value: "health", multiplier: 0.85 },
+  { label: tr("Santé", "Healthcare"), value: "health", multiplier: 0.85 },
 ];
 
-const GEOS = [
+const getGeos = (tr: Tr) => [
   { label: "France", value: "france", multiplier: 1.0 },
   { label: "Europe", value: "europe", multiplier: 3.5 },
   { label: "USA", value: "usa", multiplier: 5.0 },
-  { label: "Monde", value: "world", multiplier: 10.0 },
+  { label: tr("Monde", "Worldwide"), value: "world", multiplier: 10.0 },
 ];
 
-const DECISION_MAKERS = [
-  { label: "CEO / Fondateur", value: "ceo" },
+const getDecisionMakers = (tr: Tr) => [
+  { label: tr("CEO / Fondateur", "CEO / Founder"), value: "ceo" },
   { label: "CTO / Tech", value: "cto" },
   { label: "CMO / Marketing", value: "cmo" },
   { label: "CFO / Finance", value: "cfo" },
   { label: "VP Sales", value: "sales" },
-  { label: "DRH / RH", value: "hr" },
-  { label: "DSI / IT", value: "it" },
+  { label: tr("DRH / RH", "HR Director / HR"), value: "hr" },
+  { label: tr("DSI / IT", "CIO / IT"), value: "it" },
 ];
 
 export function ICPBuilder() {
+  const { tr, num, eur } = useLang();
+  const INDUSTRIES = getIndustries(tr);
+  const GEOS = getGeos(tr);
+  const DECISION_MAKERS = getDecisionMakers(tr);
   const [sizes, setSizes] = useState<string[]>([]);
   const [industries, setIndustries] = useState<string[]>([]);
   const [geos, setGeos] = useState<string[]>(["france"]);
@@ -86,7 +91,7 @@ export function ICPBuilder() {
       <div className="space-y-6">
         {/* Company Size */}
         <div>
-          <label className="text-sm font-medium mb-3 block">Taille entreprise cible</label>
+          <label className="text-sm font-medium mb-3 block">{tr("Taille entreprise cible", "Target company size")}</label>
           <div className="flex flex-wrap gap-2">
             {COMPANY_SIZES.map((size) => (
               <button
@@ -107,7 +112,7 @@ export function ICPBuilder() {
 
         {/* Industry */}
         <div>
-          <label className="text-sm font-medium mb-3 block">Industrie</label>
+          <label className="text-sm font-medium mb-3 block">{tr("Industrie", "Industry")}</label>
           <div className="flex flex-wrap gap-2">
             {INDUSTRIES.map((ind) => (
               <button
@@ -128,7 +133,7 @@ export function ICPBuilder() {
 
         {/* Geography */}
         <div>
-          <label className="text-sm font-medium mb-3 block">Zone géographique</label>
+          <label className="text-sm font-medium mb-3 block">{tr("Zone géographique", "Geography")}</label>
           <div className="flex flex-wrap gap-2">
             {GEOS.map((geo) => (
               <button
@@ -149,7 +154,7 @@ export function ICPBuilder() {
 
         {/* Decision Makers */}
         <div>
-          <label className="text-sm font-medium mb-3 block">Décideurs ciblés</label>
+          <label className="text-sm font-medium mb-3 block">{tr("Décideurs ciblés", "Target decision makers")}</label>
           <div className="flex flex-wrap gap-2">
             {DECISION_MAKERS.map((dm) => (
               <button
@@ -171,8 +176,8 @@ export function ICPBuilder() {
         {/* Min Revenue */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <label className="text-sm font-medium">CA minimum</label>
-            <span className="text-lg font-semibold">{(minRevenue / 1000000).toFixed(1)}M €</span>
+            <label className="text-sm font-medium">{tr("CA minimum", "Minimum revenue")}</label>
+            <span className="text-lg font-semibold">{eur(`${(minRevenue / 1000000).toFixed(1)}M`)}</span>
           </div>
           <input
             type="range"
@@ -194,24 +199,24 @@ export function ICPBuilder() {
           animate={{ opacity: 1, y: 0 }}
         >
           <h4 className="text-sm font-semibold uppercase tracking-wider text-muted mb-4">
-            Estimation de marché
+            {tr("Estimation de marché", "Market estimate")}
           </h4>
           <div className="grid grid-cols-3 gap-4">
             <div className="text-center">
-              <p className="text-2xl md:text-3xl font-bold text-accent">{result.tam.toLocaleString()}</p>
+              <p className="text-2xl md:text-3xl font-bold text-accent">{num(result.tam)}</p>
               <p className="text-xs text-muted mt-1">TAM (Total)</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl md:text-3xl font-bold">{result.sam.toLocaleString()}</p>
-              <p className="text-xs text-muted mt-1">SAM (Accessible)</p>
+              <p className="text-2xl md:text-3xl font-bold">{num(result.sam)}</p>
+              <p className="text-xs text-muted mt-1">{tr("SAM (Accessible)", "SAM (Serviceable)")}</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl md:text-3xl font-bold">{result.som.toLocaleString()}</p>
-              <p className="text-xs text-muted mt-1">SOM (Atteignable)</p>
+              <p className="text-2xl md:text-3xl font-bold">{num(result.som)}</p>
+              <p className="text-xs text-muted mt-1">{tr("SOM (Atteignable)", "SOM (Obtainable)")}</p>
             </div>
           </div>
           <p className="text-xs text-muted text-center mt-4">
-            * Estimation basée sur les données de marché moyennes
+            {tr("* Estimation basée sur les données de marché moyennes", "* Estimate based on average market data")}
           </p>
         </motion.div>
       )}

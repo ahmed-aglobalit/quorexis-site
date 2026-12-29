@@ -2,11 +2,12 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const OBJECTIONS = [
-  { label: "Consultant interne", percent: 40 },
-  { label: "Timing projet", percent: 28 },
-  { label: "Budget gelé", percent: 18 },
+const getObjections = (tr: Tr) => [
+  { label: tr("Consultant interne", "In-house consultant"), percent: 40 },
+  { label: tr("Timing projet", "Project timing"), percent: 28 },
+  { label: tr("Budget gelé", "Budget frozen"), percent: 18 },
 ];
 
 const PERSONAS_PERF = [
@@ -21,20 +22,23 @@ const CHANNELS = [
   { label: "LinkedIn", rate: 12 },
 ];
 
-const OPTIMIZATIONS = [
+const getOptimizations = (tr: Tr) => [
   {
     category: "Persona",
     before: "VP Eng + CTO + Head Infra",
-    after: "VP Eng + Head Infra (CTO supprimé)",
+    after: tr("VP Eng + Head Infra (CTO supprimé)", "VP Eng + Head Infra (CTO removed)"),
   },
   {
     category: "Messaging",
-    before: "\"Scalez votre infra\"",
-    after: "\"Libérez vos devs du firefighting\"",
+    before: tr("\"Scalez votre infra\"", "\"Scale your infra\""),
+    after: tr("\"Libérez vos devs du firefighting\"", "\"Free your devs from firefighting\""),
   },
 ];
 
 export default function Week4Optimize() {
+  const { tr } = useLang();
+  const OBJECTIONS = getObjections(tr);
+  const OPTIMIZATIONS = getOptimizations(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -68,11 +72,11 @@ export default function Week4Optimize() {
               </span>
             </div>
             <div className="px-3 py-1 rounded-full bg-foreground/5 border border-border">
-              <span className="text-xs text-muted">Campagne CloudAxis</span>
+              <span className="text-xs text-muted">{tr("Campagne CloudAxis", "CloudAxis campaign")}</span>
             </div>
           </div>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-tight">
-            Le marché nous répond.<span className="text-muted"> On ajuste.</span>
+            {tr("Le marché nous répond.", "The market responds.")}<span className="text-muted"> {tr("On ajuste.", "We adjust.")}</span>
           </h2>
         </motion.div>
 
@@ -200,7 +204,7 @@ export default function Week4Optimize() {
           transition={{ duration: 0.5, delay: 0.35 }}
         >
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted mb-3">
-            Optimisations CloudAxis V2
+            {tr("Optimisations CloudAxis V2", "CloudAxis V2 optimizations")}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {OPTIMIZATIONS.map((opt, i) => (
@@ -238,8 +242,8 @@ export default function Week4Optimize() {
           transition={{ duration: 0.5, delay: 0.45 }}
         >
           <div className="flex-1">
-            <p className="text-sm font-medium">Si le problème vient du marché ou de l&apos;offre, on vous le dit.</p>
-            <p className="text-[10px] text-background/60">La transparence fait partie de la méthode Quorexis.</p>
+            <p className="text-sm font-medium">{tr("Si le problème vient du marché ou de l'offre, on vous le dit.", "If the problem comes from the market or the offer, we tell you.")}</p>
+            <p className="text-[10px] text-background/60">{tr("La transparence fait partie de la méthode Quorexis.", "Transparency is part of the Quorexis method.")}</p>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-white shrink-0">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -256,13 +260,13 @@ export default function Week4Optimize() {
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <span className="text-sm text-muted">Votre premier mois est terminé.</span>
+          <span className="text-sm text-muted">{tr("Votre premier mois est terminé.", "Your first month is complete.")}</span>
           <button
             type="button"
             onClick={scrollToSummary}
             className="group flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
           >
-            <span className="text-sm font-medium">Voir le résultat</span>
+            <span className="text-sm font-medium">{tr("Voir le résultat", "See the result")}</span>
             <motion.div
               animate={{ x: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}

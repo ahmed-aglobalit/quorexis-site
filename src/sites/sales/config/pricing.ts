@@ -98,6 +98,25 @@ export const PRICING_CONFIG = {
   },
 } as const;
 
+/** English text of the plans; prices and names stay in PRICING_CONFIG. */
+export const PLAN_TEXT_EN = {
+  starter: {
+    sdrLabel: "Shared SDR capacity",
+    tagline: "Launch your first outbound campaign",
+    microcopy: "Test the channel before scaling.",
+  },
+  growth: {
+    sdrLabel: "1 SDR dedicated to your campaign",
+    tagline: "Generate meetings regularly",
+    microcopy: "Real outbound capacity, integrated into your organization.",
+  },
+  scale: {
+    sdrLabel: "2 senior SDRs + Team Lead",
+    tagline: "Industrialize your acquisition",
+    microcopy: "A structured team to industrialize your acquisition.",
+  },
+} as const;
+
 export const COMPARISON_TABLE = [
   { feature: "Prix mensuel", starter: "1 099 €", growth: "2 099 €", scale: "4 099 €" },
   { feature: "Performance", starter: "+50 €/RDV", growth: "+50 €/RDV", scale: "+50 €/RDV" },
@@ -119,6 +138,31 @@ export const COMPARISON_TABLE = [
   { feature: "Dashboard", starter: "Léger", growth: true, scale: "Temps réel" },
   { feature: "Reporting", starter: "Mensuel", growth: "Hebdomadaire", scale: "Avancé" },
   { feature: "A/B Testing", starter: "—", growth: "Limité", scale: true },
+  { feature: "Account-Based Prospecting", starter: "—", growth: "—", scale: true },
+  { feature: "Opportunity Tracking", starter: "—", growth: true, scale: true },
+] as const;
+
+export const COMPARISON_TABLE_EN = [
+  { feature: "Monthly price", starter: "€1,099", growth: "€2,099", scale: "€4,099" },
+  { feature: "Performance", starter: "+€50/meeting", growth: "+€50/meeting", scale: "+€50/meeting" },
+  { feature: "SDR", starter: "Shared capacity", growth: "1 dedicated SDR", scale: "2 senior SDRs" },
+  { feature: "Team Lead", starter: "—", growth: "Supervision", scale: "Included" },
+  { feature: "ICP", starter: "1", growth: "1 main", scale: "Several" },
+  { feature: "Markets", starter: "1", growth: "1 main", scale: "Several" },
+  { feature: "Data sourcing", starter: true, growth: true, scale: true },
+  { feature: "Enrichment", starter: "Standard", growth: "Advanced", scale: "Advanced" },
+  { feature: "Cold Email", starter: true, growth: true, scale: true },
+  { feature: "LinkedIn", starter: true, growth: true, scale: true },
+  { feature: "Cold Calling", starter: "Follow-ups / targeted", growth: true, scale: "Intensive" },
+  { feature: "Sequences", starter: true, growth: true, scale: "Advanced" },
+  { feature: "Qualification", starter: true, growth: true, scale: true },
+  { feature: "Meeting Booking", starter: true, growth: true, scale: true },
+  { feature: "Personalization", starter: "Standard", growth: "Advanced", scale: "Advanced" },
+  { feature: "Automation", starter: "Standard", growth: "Advanced", scale: "Advanced + AI" },
+  { feature: "CRM Integration", starter: "Optional", growth: true, scale: true },
+  { feature: "Dashboard", starter: "Light", growth: true, scale: "Real-time" },
+  { feature: "Reporting", starter: "Monthly", growth: "Weekly", scale: "Advanced" },
+  { feature: "A/B Testing", starter: "—", growth: "Limited", scale: true },
   { feature: "Account-Based Prospecting", starter: "—", growth: "—", scale: true },
   { feature: "Opportunity Tracking", starter: "—", growth: true, scale: true },
 ] as const;
@@ -151,6 +195,37 @@ export const PRICING_FAQ = [
   {
     question: "Puis-je ajouter un SDR supplémentaire ?",
     answer: "Oui, nous pouvons adapter la capacité SDR à vos besoins. Contactez-nous pour discuter d'une configuration sur mesure.",
+  },
+] as const;
+
+export const PRICING_FAQ_EN = [
+  {
+    question: "Is there a commitment?",
+    answer: "Our commitments are defined in the contract. Contact us to discuss terms suited to your situation.",
+  },
+  {
+    question: "What does “SDR dedicated to your campaign” mean?",
+    answer: "The SDR works directly on your campaigns: conversations, qualification and meeting booking. They know your offer, your market and your personas, so that every exchange is as relevant as possible.",
+  },
+  {
+    question: "Why a variable part of €50 per meeting?",
+    answer: "This component aligns part of our remuneration with the sales performance actually delivered. You pay for concrete results.",
+  },
+  {
+    question: "What is a qualified meeting held?",
+    answer: "A meeting is qualified when it matches the agreed ICP criteria, involves a contact matching the targeted personas, who has accepted the meeting and actually takes part in the conversation.",
+  },
+  {
+    question: "Are the tools included?",
+    answer: "Yes, the technology infrastructure (data enrichment, sequencing, automation) is included in every offer. No additional tool costs.",
+  },
+  {
+    question: "Can we start with Starter and then move to Growth?",
+    answer: "Absolutely. The upgrade path is designed to support your growth. You can move to Growth or Scale at any time.",
+  },
+  {
+    question: "Can I add an extra SDR?",
+    answer: "Yes, we can adapt the SDR capacity to your needs. Contact us to discuss a tailored setup.",
   },
 ] as const;
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useLang, type Tr } from "@/i18n/useLang";
 
 type ChecklistItem = {
   id: string;
@@ -11,24 +12,25 @@ type ChecklistItem = {
   tip: string;
 };
 
-const CHECKLIST: ChecklistItem[] = [
-  { id: "photo", category: "Profil", label: "Photo professionnelle de qualité", weight: 10, tip: "Fond neutre, sourire, tenue pro. Pas de selfie ni de photo de vacances." },
-  { id: "banner", category: "Profil", label: "Bannière personnalisée", weight: 5, tip: "Utilisez une bannière avec votre proposition de valeur ou votre branding." },
-  { id: "headline", category: "Profil", label: "Headline accrocheur (pas juste le titre)", weight: 15, tip: "Format: 'J'aide [cible] à [résultat] grâce à [méthode]'. Pas juste 'Sales Manager chez X'." },
-  { id: "about", category: "Profil", label: "Section À propos complète", weight: 10, tip: "Parlez de la valeur que vous apportez, pas juste de votre parcours. Incluez un CTA." },
-  { id: "experience", category: "Profil", label: "Expériences avec résultats chiffrés", weight: 10, tip: "Ajoutez des métriques : '+X% de croissance', 'X clients signés', etc." },
-  { id: "skills", category: "Crédibilité", label: "Compétences validées (50+ recommandations)", weight: 5, tip: "Demandez à vos contacts de valider vos compétences clés." },
-  { id: "recommendations", category: "Crédibilité", label: "Recommandations de clients/collègues", weight: 10, tip: "Demandez des recommandations spécifiques sur des projets réussis." },
-  { id: "posts", category: "Activité", label: "Publications régulières (1-2/semaine)", weight: 10, tip: "Partagez du contenu de valeur pour votre audience cible." },
-  { id: "engagement", category: "Activité", label: "Commentaires pertinents sur posts cibles", weight: 10, tip: "Commentez les posts de vos prospects et influenceurs du secteur." },
-  { id: "connections", category: "Réseau", label: "500+ connexions pertinentes", weight: 5, tip: "Privilégiez la qualité : connectez-vous à vos ICP et décideurs." },
-  { id: "custom-url", category: "Profil", label: "URL personnalisée", weight: 5, tip: "linkedin.com/in/prenom-nom au lieu de l'URL par défaut avec chiffres." },
-  { id: "contact", category: "Profil", label: "Coordonnées visibles", weight: 5, tip: "Email et/ou calendrier accessible pour faciliter le contact." },
+const getChecklist = (tr: Tr): ChecklistItem[] => [
+  { id: "photo", category: tr("Profil", "Profile"), label: tr("Photo professionnelle de qualité", "Good-quality professional photo"), weight: 10, tip: tr("Fond neutre, sourire, tenue pro. Pas de selfie ni de photo de vacances.", "Neutral background, a smile, business attire. No selfies or holiday photos.") },
+  { id: "banner", category: tr("Profil", "Profile"), label: tr("Bannière personnalisée", "Custom banner"), weight: 5, tip: tr("Utilisez une bannière avec votre proposition de valeur ou votre branding.", "Use a banner with your value proposition or your branding.") },
+  { id: "headline", category: tr("Profil", "Profile"), label: tr("Headline accrocheur (pas juste le titre)", "Catchy headline (not just your job title)"), weight: 15, tip: tr("Format: 'J'aide [cible] à [résultat] grâce à [méthode]'. Pas juste 'Sales Manager chez X'.", "Format: 'I help [target] achieve [result] through [method]'. Not just 'Sales Manager at X'.") },
+  { id: "about", category: tr("Profil", "Profile"), label: tr("Section À propos complète", "Complete About section"), weight: 10, tip: tr("Parlez de la valeur que vous apportez, pas juste de votre parcours. Incluez un CTA.", "Talk about the value you bring, not just your career. Include a CTA.") },
+  { id: "experience", category: tr("Profil", "Profile"), label: tr("Expériences avec résultats chiffrés", "Experience with measurable results"), weight: 10, tip: tr("Ajoutez des métriques : '+X% de croissance', 'X clients signés', etc.", "Add metrics: '+X% growth', 'X clients signed', etc.") },
+  { id: "skills", category: tr("Crédibilité", "Credibility"), label: tr("Compétences validées (50+ recommandations)", "Endorsed skills (50+ endorsements)"), weight: 5, tip: tr("Demandez à vos contacts de valider vos compétences clés.", "Ask your contacts to endorse your key skills.") },
+  { id: "recommendations", category: tr("Crédibilité", "Credibility"), label: tr("Recommandations de clients/collègues", "Recommendations from clients/colleagues"), weight: 10, tip: tr("Demandez des recommandations spécifiques sur des projets réussis.", "Ask for specific recommendations on successful projects.") },
+  { id: "posts", category: tr("Activité", "Activity"), label: tr("Publications régulières (1-2/semaine)", "Regular posts (1-2/week)"), weight: 10, tip: tr("Partagez du contenu de valeur pour votre audience cible.", "Share valuable content for your target audience.") },
+  { id: "engagement", category: tr("Activité", "Activity"), label: tr("Commentaires pertinents sur posts cibles", "Relevant comments on target posts"), weight: 10, tip: tr("Commentez les posts de vos prospects et influenceurs du secteur.", "Comment on posts by your prospects and industry influencers.") },
+  { id: "connections", category: tr("Réseau", "Network"), label: tr("500+ connexions pertinentes", "500+ relevant connections"), weight: 5, tip: tr("Privilégiez la qualité : connectez-vous à vos ICP et décideurs.", "Prioritize quality: connect with your ICPs and decision makers.") },
+  { id: "custom-url", category: tr("Profil", "Profile"), label: tr("URL personnalisée", "Custom URL"), weight: 5, tip: tr("linkedin.com/in/prenom-nom au lieu de l'URL par défaut avec chiffres.", "linkedin.com/in/firstname-lastname instead of the default URL with numbers.") },
+  { id: "contact", category: tr("Profil", "Profile"), label: tr("Coordonnées visibles", "Visible contact details"), weight: 5, tip: tr("Email et/ou calendrier accessible pour faciliter le contact.", "Email and/or calendar available to make contact easy.") },
 ];
 
-const CATEGORIES = [...new Set(CHECKLIST.map((c) => c.category))];
-
 export function LinkedInAnalyzer() {
+  const { tr } = useLang();
+  const CHECKLIST = getChecklist(tr);
+  const CATEGORIES = [...new Set(CHECKLIST.map((c) => c.category))];
   const [checked, setChecked] = useState<string[]>([]);
 
   const toggle = (id: string) => {
@@ -41,9 +43,9 @@ export function LinkedInAnalyzer() {
 
   const getGrade = (pct: number) => {
     if (pct >= 90) return { label: "Excellent", color: "text-green-500", emoji: "🏆" };
-    if (pct >= 70) return { label: "Bon", color: "text-blue-500", emoji: "👍" };
-    if (pct >= 50) return { label: "Moyen", color: "text-yellow-500", emoji: "⚠️" };
-    return { label: "À améliorer", color: "text-red-500", emoji: "🔧" };
+    if (pct >= 70) return { label: tr("Bon", "Good"), color: "text-blue-500", emoji: "👍" };
+    if (pct >= 50) return { label: tr("Moyen", "Average"), color: "text-yellow-500", emoji: "⚠️" };
+    return { label: tr("À améliorer", "Needs improvement"), color: "text-red-500", emoji: "🔧" };
   };
 
   const grade = getGrade(percentage);
@@ -53,7 +55,7 @@ export function LinkedInAnalyzer() {
   return (
     <div className="bg-background border border-border rounded-2xl p-6 md:p-8">
       <h3 className="text-xl font-semibold mb-2">LinkedIn Profile Analyzer</h3>
-      <p className="text-sm text-muted mb-6">Évaluez et optimisez votre profil pour la prospection.</p>
+      <p className="text-sm text-muted mb-6">{tr("Évaluez et optimisez votre profil pour la prospection.", "Assess and optimize your profile for prospecting.")}</p>
 
       {/* Score */}
       <motion.div
@@ -63,7 +65,7 @@ export function LinkedInAnalyzer() {
       >
         <div className="flex items-center justify-between mb-4">
           <div>
-            <p className="text-sm text-muted">Score profil</p>
+            <p className="text-sm text-muted">{tr("Score profil", "Profile score")}</p>
             <p className="text-4xl font-bold">{percentage}%</p>
           </div>
           <div className="text-right">
@@ -84,7 +86,7 @@ export function LinkedInAnalyzer() {
       {/* Top priorities */}
       {topPriorities.length > 0 && (
         <div className="mb-8 p-4 rounded-lg bg-accent/5 border border-accent/20">
-          <p className="text-sm font-semibold mb-3">Top 3 priorités</p>
+          <p className="text-sm font-semibold mb-3">{tr("Top 3 priorités", "Top 3 priorities")}</p>
           <div className="space-y-2">
             {topPriorities.map((item, i) => (
               <div key={item.id} className="flex items-start gap-2 text-sm">

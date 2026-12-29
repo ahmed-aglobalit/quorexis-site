@@ -2,35 +2,38 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const WEEKS = [
+const getWeeks = (tr: Tr) => [
   {
-    week: "Semaine 1",
-    title: "Comprendre votre marché",
-    items: ["Offre & proposition de valeur", "Meilleurs clients actuels", "ICP & personas", "Objections fréquentes", "Cycle commercial"],
+    week: tr("Semaine 1", "Week 1"),
+    title: tr("Comprendre votre marché", "Understand your market"),
+    items: [tr("Offre & proposition de valeur", "Offer & value proposition"), tr("Meilleurs clients actuels", "Current best customers"), "ICP & personas", tr("Objections fréquentes", "Common objections"), tr("Cycle commercial", "Sales cycle")],
     output: "Outbound Strategy",
   },
   {
-    week: "Semaine 2",
-    title: "Construire la machine",
-    items: ["Sourcing des comptes", "Enrichissement contacts", "Scripts & messaging", "Séquences multicanales", "Infrastructure email/LinkedIn"],
+    week: tr("Semaine 2", "Week 2"),
+    title: tr("Construire la machine", "Build the engine"),
+    items: [tr("Sourcing des comptes", "Account sourcing"), tr("Enrichissement contacts", "Contact enrichment"), "Scripts & messaging", tr("Séquences multicanales", "Multichannel sequences"), tr("Infrastructure email/LinkedIn", "Email/LinkedIn infrastructure")],
     output: "Campaign Ready",
   },
   {
-    week: "Semaine 3",
-    title: "Lancer",
-    items: ["Cold Email", "LinkedIn outreach", "Cold Calling", "Suivi des réponses", "Premières conversations"],
+    week: tr("Semaine 3", "Week 3"),
+    title: tr("Lancer", "Launch"),
+    items: ["Cold Email", "LinkedIn outreach", "Cold Calling", tr("Suivi des réponses", "Reply tracking"), tr("Premières conversations", "First conversations")],
     output: "Live Campaign",
   },
   {
-    week: "Semaine 4",
-    title: "Apprendre et optimiser",
-    items: ["Analyse des conversations", "Traitement des objections", "Ajustement du ciblage", "Optimisation messaging", "Premiers rendez-vous"],
+    week: tr("Semaine 4", "Week 4"),
+    title: tr("Apprendre et optimiser", "Learn and optimize"),
+    items: [tr("Analyse des conversations", "Conversation analysis"), tr("Traitement des objections", "Objection handling"), tr("Ajustement du ciblage", "Targeting adjustments"), tr("Optimisation messaging", "Messaging optimization"), tr("Premiers rendez-vous", "First meetings")],
     output: "First Learnings",
   },
 ];
 
 export default function First30Days() {
+  const { tr } = useLang();
+  const WEEKS = getWeeks(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -44,14 +47,13 @@ export default function First30Days() {
           transition={{ duration: 0.6 }}
         >
           <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">
-            Réduction du risque
+            {tr("Réduction du risque", "Reduced risk")}
           </p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
-            Vos 30 premiers jours avec Quorexis
+            {tr("Vos 30 premiers jours avec Quorexis", "Your first 30 days with Quorexis")}
           </h2>
           <p className="text-lg text-muted max-w-2xl mx-auto">
-            Pas besoin de tout construire avant de commencer. En un mois, vous saurez comment
-            votre marché réagit réellement à une approche outbound structurée.
+            {tr("Pas besoin de tout construire avant de commencer. En un mois, vous saurez comment votre marché réagit réellement à une approche outbound structurée.", "No need to build everything before you start. Within a month, you'll know how your market really reacts to a structured outbound approach.")}
           </p>
         </motion.div>
 
@@ -91,10 +93,10 @@ export default function First30Days() {
           transition={{ duration: 0.5, delay: 0.8 }}
         >
           <p className="text-lg font-medium">
-            En 30 jours, vous commencez à savoir comment votre marché réagit réellement.
+            {tr("En 30 jours, vous commencez à savoir comment votre marché réagit réellement.", "In 30 days, you start to know how your market really reacts.")}
           </p>
           <p className="text-sm text-muted mt-2">
-            Pas de promesse de résultats garantis — mais une vraie lecture de votre potentiel outbound.
+            {tr("Pas de promesse de résultats garantis — mais une vraie lecture de votre potentiel outbound.", "No promise of guaranteed results — but a real reading of your outbound potential.")}
           </p>
         </motion.div>
       </div>

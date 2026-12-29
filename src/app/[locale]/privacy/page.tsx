@@ -1,11 +1,25 @@
 import { Metadata } from "next";
+import PrivacyEn from "./PrivacyEn";
 
-export const metadata: Metadata = {
-  title: "Politique de confidentialité — Quorexis",
-  description: "Politique de confidentialité et protection des données personnelles de Quorexis",
-};
+type Props = { params: Promise<{ locale: string }> };
 
-export default function PrivacyPage() {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  return locale === "fr"
+    ? {
+        title: "Politique de confidentialité — Quorexis",
+        description: "Politique de confidentialité et protection des données personnelles de Quorexis",
+      }
+    : {
+        title: "Privacy Policy — Quorexis",
+        description: "Quorexis privacy policy and personal data protection",
+      };
+}
+
+export default async function PrivacyPage({ params }: Props) {
+  const { locale } = await params;
+  if (locale !== "fr") return <PrivacyEn />;
+
   return (
     <article className="pt-32 md:pt-40 pb-24 md:pb-36">
       <div className="mx-auto max-w-[800px] px-6 md:px-20">

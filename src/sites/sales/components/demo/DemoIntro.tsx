@@ -2,8 +2,10 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang } from "@/i18n/useLang";
 
 export default function DemoIntro() {
+  const { tr } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -33,7 +35,7 @@ export default function DemoIntro() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
                 <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                  Simulation CloudAxis
+                  {tr("Simulation CloudAxis", "CloudAxis simulation")}
                 </span>
               </div>
               <div className="flex -space-x-1.5">
@@ -51,10 +53,10 @@ export default function DemoIntro() {
               </div>
             </div>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-tight">
-              Vos 4 premières semaines<span className="text-muted"> avec Quorexis.</span>
+              {tr("Vos 4 premières semaines", "Your first 4 weeks")}<span className="text-muted"> {tr("avec Quorexis.", "with Quorexis.")}</span>
             </h2>
             <p className="mt-2 text-sm text-muted max-w-xl">
-              Suivez une vraie campagne: CloudAxis, Managed Cloud & DevOps, ciblant les SaaS 50-250 en France.
+              {tr("Suivez une vraie campagne: CloudAxis, Managed Cloud & DevOps, ciblant les SaaS 50-250 en France.", "Follow a campaign: CloudAxis, Managed Cloud & DevOps, targeting SaaS companies with 50-250 employees in France.")}
             </p>
           </div>
           <motion.button
@@ -64,7 +66,7 @@ export default function DemoIntro() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <span className="font-medium">Commencer Week 01</span>
+            <span className="font-medium">{tr("Commencer Week 01", "Start Week 01")}</span>
             <motion.div
               animate={{ x: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}

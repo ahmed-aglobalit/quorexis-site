@@ -2,17 +2,20 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const CONTROL_STEPS = [
-  { step: "ICP validé", desc: "Vous définissez qui prospecter" },
-  { step: "Messaging approuvé", desc: "Vous validez les angles et le ton" },
-  { step: "Scripts cadrés", desc: "Les appels suivent votre positionnement" },
-  { step: "SDR formé", desc: "Il connaît votre offre et vos valeurs" },
-  { step: "Quality control", desc: "Supervision des conversations" },
-  { step: "Feedback loop", desc: "Ajustements continus avec vous" },
+const getControlSteps = (tr: Tr) => [
+  { step: tr("ICP validé", "ICP validated"), desc: tr("Vous définissez qui prospecter", "You define who to prospect") },
+  { step: tr("Messaging approuvé", "Messaging approved"), desc: tr("Vous validez les angles et le ton", "You approve the angles and the tone") },
+  { step: tr("Scripts cadrés", "Scripts framed"), desc: tr("Les appels suivent votre positionnement", "Calls follow your positioning") },
+  { step: tr("SDR formé", "SDR trained"), desc: tr("Il connaît votre offre et vos valeurs", "They know your offer and your values") },
+  { step: "Quality control", desc: tr("Supervision des conversations", "Supervision of conversations") },
+  { step: "Feedback loop", desc: tr("Ajustements continus avec vous", "Continuous adjustments with you") },
 ];
 
 export default function BrandProtection() {
+  const { tr } = useLang();
+  const CONTROL_STEPS = getControlSteps(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -27,17 +30,16 @@ export default function BrandProtection() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">
-              Votre réputation
+              {tr("Votre réputation", "Your reputation")}
             </p>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
-              Votre marque reste sous contrôle.
+              {tr("Votre marque reste sous contrôle.", "Your brand stays under control.")}
             </h2>
             <p className="text-lg text-background/70 mb-8">
-              Nous prospectons sous votre marque comme une extension de votre équipe commerciale.
-              Les ICP, messages et approches sont cadrés avant le lancement puis optimisés avec vous.
+              {tr("Nous prospectons sous votre marque comme une extension de votre équipe commerciale. Les ICP, messages et approches sont cadrés avant le lancement puis optimisés avec vous.", "We prospect under your brand as an extension of your sales team. ICPs, messages and approaches are defined before launch, then optimized with you.")}
             </p>
             <p className="text-background/60">
-              Vous gardez la main sur ce qui est dit, à qui, et comment. Nous exécutons avec rigueur.
+              {tr("Vous gardez la main sur ce qui est dit, à qui, et comment. Nous exécutons avec rigueur.", "You stay in charge of what is said, to whom, and how. We execute with rigor.")}
             </p>
           </motion.div>
 

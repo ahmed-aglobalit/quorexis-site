@@ -2,8 +2,10 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import { useLang } from "@/i18n/useLang";
 
 export function SalesVelocityCalculator() {
+  const { tr, num, eur } = useLang();
   const [opportunities, setOpportunities] = useState(50);
   const [avgDealSize, setAvgDealSize] = useState(15000);
   const [winRate, setWinRate] = useState(25);
@@ -47,7 +49,7 @@ export function SalesVelocityCalculator() {
     <div className="bg-background border border-border rounded-2xl p-6 md:p-8">
       <h3 className="text-xl font-semibold mb-2">Sales Velocity Calculator</h3>
       <p className="text-sm text-muted mb-6">
-        Mesurez et optimisez la vélocité de votre pipeline commercial.
+        {tr("Mesurez et optimisez la vélocité de votre pipeline commercial.", "Measure and optimize the velocity of your sales pipeline.")}
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -55,7 +57,7 @@ export function SalesVelocityCalculator() {
         <div className="space-y-6">
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Opportunités en cours</label>
+              <label className="text-sm font-medium">{tr("Opportunités en cours", "Open opportunities")}</label>
               <span className="text-lg font-semibold">{opportunities}</span>
             </div>
             <input
@@ -70,8 +72,8 @@ export function SalesVelocityCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Panier moyen</label>
-              <span className="text-lg font-semibold">{avgDealSize.toLocaleString()} €</span>
+              <label className="text-sm font-medium">{tr("Panier moyen", "Average deal size")}</label>
+              <span className="text-lg font-semibold">{eur(avgDealSize)}</span>
             </div>
             <input
               type="range"
@@ -86,7 +88,7 @@ export function SalesVelocityCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Taux de conversion (Win Rate)</label>
+              <label className="text-sm font-medium">{tr("Taux de conversion (Win Rate)", "Conversion rate (Win Rate)")}</label>
               <span className="text-lg font-semibold">{winRate}%</span>
             </div>
             <input
@@ -101,8 +103,8 @@ export function SalesVelocityCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Cycle de vente (jours)</label>
-              <span className="text-lg font-semibold">{salesCycle}j</span>
+              <label className="text-sm font-medium">{tr("Cycle de vente (jours)", "Sales cycle (days)")}</label>
+              <span className="text-lg font-semibold">{salesCycle}{tr("j", "d")}</span>
             </div>
             <input
               type="range"
@@ -116,9 +118,9 @@ export function SalesVelocityCalculator() {
 
           {/* Formula */}
           <div className="p-4 rounded-lg bg-foreground/[0.02] border border-border">
-            <p className="text-xs text-muted mb-2">Formule Sales Velocity</p>
+            <p className="text-xs text-muted mb-2">{tr("Formule Sales Velocity", "Sales Velocity formula")}</p>
             <p className="text-sm font-mono">
-              ({opportunities} × {avgDealSize.toLocaleString()}€ × {winRate}%) / {salesCycle}j
+              ({opportunities} × {tr(`${num(avgDealSize)}€`, `€${num(avgDealSize)}`)} × {winRate}%) / {salesCycle}{tr("j", "d")}
             </p>
           </div>
         </div>
@@ -126,31 +128,31 @@ export function SalesVelocityCalculator() {
         {/* Results */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
           <div className="p-6 rounded-xl bg-accent/10 border border-accent/30 text-center">
-            <p className="text-sm text-muted mb-1">Vélocité journalière</p>
-            <p className="text-4xl font-bold text-accent">{result.dailyVelocity.toLocaleString()} €</p>
-            <p className="text-xs text-muted mt-1">par jour de pipeline</p>
+            <p className="text-sm text-muted mb-1">{tr("Vélocité journalière", "Daily velocity")}</p>
+            <p className="text-4xl font-bold text-accent">{eur(result.dailyVelocity)}</p>
+            <p className="text-xs text-muted mt-1">{tr("par jour de pipeline", "per day of pipeline")}</p>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div className="p-4 rounded-lg bg-foreground/[0.02] border border-border text-center">
-              <p className="text-xs text-muted mb-1">Mensuel</p>
-              <p className="text-lg font-bold">{(result.monthlyRevenue / 1000).toFixed(0)}K €</p>
+              <p className="text-xs text-muted mb-1">{tr("Mensuel", "Monthly")}</p>
+              <p className="text-lg font-bold">{eur(`${(result.monthlyRevenue / 1000).toFixed(0)}K`)}</p>
             </div>
             <div className="p-4 rounded-lg bg-foreground/[0.02] border border-border text-center">
-              <p className="text-xs text-muted mb-1">Trimestriel</p>
-              <p className="text-lg font-bold">{(result.quarterlyRevenue / 1000).toFixed(0)}K €</p>
+              <p className="text-xs text-muted mb-1">{tr("Trimestriel", "Quarterly")}</p>
+              <p className="text-lg font-bold">{eur(`${(result.quarterlyRevenue / 1000).toFixed(0)}K`)}</p>
             </div>
             <div className="p-4 rounded-lg bg-foreground/[0.02] border border-border text-center">
-              <p className="text-xs text-muted mb-1">Annuel</p>
-              <p className="text-lg font-bold">{(result.annualRevenue / 1000).toFixed(0)}K €</p>
+              <p className="text-xs text-muted mb-1">{tr("Annuel", "Annual")}</p>
+              <p className="text-lg font-bold">{eur(`${(result.annualRevenue / 1000).toFixed(0)}K`)}</p>
             </div>
           </div>
 
           <div className="p-4 rounded-lg bg-foreground/[0.02] border border-border">
-            <p className="text-sm font-semibold mb-3">Scénarios d&apos;amélioration</p>
+            <p className="text-sm font-semibold mb-3">{tr("Scénarios d'amélioration", "Improvement scenarios")}</p>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted">+20% opportunités</span>
+                <span className="text-muted">{tr("+20% opportunités", "+20% opportunities")}</span>
                 <span className="text-green-500 font-medium">+{scenarios.moreOpportunities.lift}%</span>
               </div>
               <div className="flex justify-between">
@@ -158,11 +160,11 @@ export function SalesVelocityCalculator() {
                 <span className="text-green-500 font-medium">+{scenarios.higherWinRate.lift}%</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted">-20% cycle de vente</span>
+                <span className="text-muted">{tr("-20% cycle de vente", "-20% sales cycle")}</span>
                 <span className="text-green-500 font-medium">+{scenarios.fasterCycle.lift}%</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted">+15% panier moyen</span>
+                <span className="text-muted">{tr("+15% panier moyen", "+15% average deal size")}</span>
                 <span className="text-green-500 font-medium">+{scenarios.biggerDeals.lift}%</span>
               </div>
             </div>

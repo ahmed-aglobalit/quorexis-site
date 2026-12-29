@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { useLang } from "@/i18n/useLang";
 
 function openAssistant() {
   window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
@@ -21,6 +22,7 @@ function scrollTo(id: string) {
 }
 
 function OutboundEngine() {
+  const { tr } = useLang();
   const prefersReducedMotion = useReducedMotion();
   const [activeStage, setActiveStage] = useState(0);
   const [activeCompany, setActiveCompany] = useState(0);
@@ -61,9 +63,9 @@ function OutboundEngine() {
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs font-medium text-muted uppercase tracking-wider">Moteur actif</span>
+            <span className="text-xs font-medium text-muted uppercase tracking-wider">{tr("Moteur actif", "Engine running")}</span>
           </div>
-          <span className="text-xs text-muted font-mono">Campagne exemple</span>
+          <span className="text-xs text-muted font-mono">{tr("Campagne exemple", "Sample campaign")}</span>
         </div>
 
         {/* Pipeline stages */}
@@ -73,7 +75,7 @@ function OutboundEngine() {
             className={`p-4 rounded-lg border transition-colors duration-500 ${activeStage === 0 ? "border-accent bg-accent/5" : "border-border bg-background"}`}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted">Comptes cibles</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted">{tr("Comptes cibles", "Target accounts")}</span>
               <span className="text-xs font-mono text-accent">2,481</span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -107,7 +109,7 @@ function OutboundEngine() {
             className={`p-4 rounded-lg border transition-colors duration-500 ${activeStage === 1 ? "border-accent bg-accent/5" : "border-border bg-background"}`}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted">Enrichissement</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted">{tr("Enrichissement", "Enrichment")}</span>
               <span className="text-xs font-mono text-green-500">97%</span>
             </div>
             <div className="grid grid-cols-3 gap-2 text-xs">
@@ -121,7 +123,7 @@ function OutboundEngine() {
                 <svg className="w-3 h-3 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span className="text-muted">Téléphone</span>
+                <span className="text-muted">{tr("Téléphone", "Phone")}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <svg className="w-3 h-3 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -148,7 +150,7 @@ function OutboundEngine() {
             className={`p-4 rounded-lg border transition-colors duration-500 ${activeStage === 2 ? "border-accent bg-accent/5" : "border-border bg-background"}`}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted">Prospection</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted">{tr("Prospection", "Outreach")}</span>
             </div>
             <div className="flex gap-3">
               <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-foreground/5">
@@ -170,7 +172,7 @@ function OutboundEngine() {
                 <svg className="w-3 h-3 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-                <span className="text-xs text-muted">Téléphone</span>
+                <span className="text-xs text-muted">{tr("Téléphone", "Phone")}</span>
               </div>
             </div>
           </motion.div>
@@ -199,7 +201,7 @@ function OutboundEngine() {
                 className="text-xs text-muted italic bg-foreground/5 px-3 py-2 rounded"
                 animate={{ opacity: activeStage === 3 ? 1 : 0.5 }}
               >
-                Intéressé, discutons la semaine prochaine
+                {tr("Intéressé, discutons la semaine prochaine", "Interested, let's talk next week")}
               </motion.div>
             </div>
           </motion.div>
@@ -220,7 +222,7 @@ function OutboundEngine() {
             className={`p-4 rounded-lg border transition-colors duration-500 ${activeStage === 4 ? "border-accent bg-accent/5" : "border-border bg-background"}`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted">RDV confirmé</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted">{tr("RDV confirmé", "Meeting confirmed")}</span>
               <div className="flex items-center gap-2">
                 <svg className="w-3 h-3 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -228,7 +230,7 @@ function OutboundEngine() {
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                <span className="text-xs font-mono text-accent">Jeu 10:30</span>
+                <span className="text-xs font-mono text-accent">{tr("Jeu 10:30", "Thu 10:30")}</span>
               </div>
             </div>
           </motion.div>
@@ -267,6 +269,7 @@ function OutboundEngine() {
 }
 
 export default function SalesHeroV2() {
+  const { tr } = useLang();
   const t = useTranslations("hero");
 
   return (
@@ -329,7 +332,7 @@ export default function SalesHeroV2() {
                 onClick={openAssistant}
                 className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-accent text-white text-sm font-semibold rounded-lg hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20 active:translate-y-0 transition-all duration-200"
               >
-                Parler de mon marché
+                {tr("Parler de mon marché", "Discuss my market")}
                 <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
@@ -338,7 +341,7 @@ export default function SalesHeroV2() {
                 href="/offres"
                 className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-foreground text-background text-sm font-medium rounded-lg hover:bg-foreground/90 hover:-translate-y-0.5 transition-all duration-200"
               >
-                Découvrir nos offres
+                {tr("Découvrir nos offres", "Discover our offers")}
                 <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
@@ -352,7 +355,7 @@ export default function SalesHeroV2() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              Plus de conversations. Plus d&apos;opportunités. Plus de pipeline.
+              {tr("Plus de conversations. Plus d'opportunités. Plus de pipeline.", "More conversations. More opportunities. More pipeline.")}
             </motion.p>
           </div>
 

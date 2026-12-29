@@ -2,31 +2,36 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const CONTEXTS = [
-  { value: "first-call", label: "Premier appel à froid" },
-  { value: "follow-up", label: "Suivi après email" },
-  { value: "referral", label: "Recommandation / Intro" },
-  { value: "event", label: "Post-événement / Webinar" },
-  { value: "inbound", label: "Lead entrant" },
+const getContexts = (tr: Tr) => [
+  { value: "first-call", label: tr("Premier appel à froid", "First cold call") },
+  { value: "follow-up", label: tr("Suivi après email", "Follow-up after email") },
+  { value: "referral", label: tr("Recommandation / Intro", "Referral / Intro") },
+  { value: "event", label: tr("Post-événement / Webinar", "Post-event / Webinar") },
+  { value: "inbound", label: tr("Lead entrant", "Inbound lead") },
 ];
 
-const OBJECTIVES = [
-  { value: "meeting", label: "Obtenir un RDV" },
-  { value: "qualify", label: "Qualifier le besoin" },
-  { value: "demo", label: "Proposer une démo" },
-  { value: "decision-maker", label: "Identifier le décideur" },
+const getObjectives = (tr: Tr) => [
+  { value: "meeting", label: tr("Obtenir un RDV", "Get a meeting") },
+  { value: "qualify", label: tr("Qualifier le besoin", "Qualify the need") },
+  { value: "demo", label: tr("Proposer une démo", "Offer a demo") },
+  { value: "decision-maker", label: tr("Identifier le décideur", "Identify the decision maker") },
 ];
 
-const INDUSTRIES = [
+const getIndustries = (tr: Tr) => [
   { value: "saas", label: "SaaS / Tech" },
-  { value: "services", label: "Services B2B" },
+  { value: "services", label: tr("Services B2B", "B2B Services") },
   { value: "finance", label: "Finance" },
-  { value: "industry", label: "Industrie" },
-  { value: "consulting", label: "Conseil" },
+  { value: "industry", label: tr("Industrie", "Industry") },
+  { value: "consulting", label: tr("Conseil", "Consulting") },
 ];
 
 export function ColdCallScriptGenerator() {
+  const { locale, tr } = useLang();
+  const CONTEXTS = getContexts(tr);
+  const OBJECTIVES = getObjectives(tr);
+  const INDUSTRIES = getIndustries(tr);
   const [context, setContext] = useState("");
   const [objective, setObjective] = useState("");
   const [industry, setIndustry] = useState("");
@@ -48,6 +53,7 @@ export function ColdCallScriptGenerator() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "call-script",
+          locale,
           data: {
             context: CONTEXTS.find((c) => c.value === context)?.label,
             objective: OBJECTIVES.find((o) => o.value === objective)?.label,
@@ -65,7 +71,7 @@ export function ColdCallScriptGenerator() {
         setResult(data.result);
       }
     } catch {
-      setError("Erreur lors de la génération. Réessayez.");
+      setError(tr("Erreur lors de la génération. Réessayez.", "Something went wrong during generation. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -89,19 +95,19 @@ export function ColdCallScriptGenerator() {
         </div>
         <div>
           <h3 className="text-xl font-semibold">Cold Call Script Generator</h3>
-          <p className="text-sm text-muted">Scripts d&apos;appel générés par l&apos;IA</p>
+          <p className="text-sm text-muted">{tr("Scripts d'appel générés par l'IA", "AI-generated call scripts")}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div>
-          <label className="text-sm font-medium mb-2 block">Contexte de l&apos;appel *</label>
+          <label className="text-sm font-medium mb-2 block">{tr("Contexte de l'appel *", "Call context *")}</label>
           <select
             value={context}
             onChange={(e) => setContext(e.target.value)}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           >
-            <option value="">Sélectionner...</option>
+            <option value="">{tr("Sélectionner...", "Select...")}</option>
             {CONTEXTS.map((c) => (
               <option key={c.value} value={c.value}>{c.label}</option>
             ))}
@@ -109,13 +115,13 @@ export function ColdCallScriptGenerator() {
         </div>
 
         <div>
-          <label className="text-sm font-medium mb-2 block">Objectif *</label>
+          <label className="text-sm font-medium mb-2 block">{tr("Objectif *", "Objective *")}</label>
           <select
             value={objective}
             onChange={(e) => setObjective(e.target.value)}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           >
-            <option value="">Sélectionner...</option>
+            <option value="">{tr("Sélectionner...", "Select...")}</option>
             {OBJECTIVES.map((o) => (
               <option key={o.value} value={o.value}>{o.label}</option>
             ))}
@@ -123,13 +129,13 @@ export function ColdCallScriptGenerator() {
         </div>
 
         <div>
-          <label className="text-sm font-medium mb-2 block">Industrie cible</label>
+          <label className="text-sm font-medium mb-2 block">{tr("Industrie cible", "Target industry")}</label>
           <select
             value={industry}
             onChange={(e) => setIndustry(e.target.value)}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           >
-            <option value="">Général</option>
+            <option value="">{tr("Général", "General")}</option>
             {INDUSTRIES.map((i) => (
               <option key={i.value} value={i.value}>{i.label}</option>
             ))}
@@ -137,12 +143,12 @@ export function ColdCallScriptGenerator() {
         </div>
 
         <div>
-          <label className="text-sm font-medium mb-2 block">Votre proposition de valeur</label>
+          <label className="text-sm font-medium mb-2 block">{tr("Votre proposition de valeur", "Your value proposition")}</label>
           <input
             type="text"
             value={valueProposition}
             onChange={(e) => setValueProposition(e.target.value)}
-            placeholder="Ex: +50% de leads qualifiés"
+            placeholder={tr("Ex: +50% de leads qualifiés", "E.g. +50% qualified leads")}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           />
         </div>
@@ -160,14 +166,14 @@ export function ColdCallScriptGenerator() {
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
             </svg>
-            Génération en cours...
+            {tr("Génération en cours...", "Generating...")}
           </>
         ) : (
           <>
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-            Générer le script
+            {tr("Générer le script", "Generate the script")}
           </>
         )}
       </button>
@@ -193,7 +199,7 @@ export function ColdCallScriptGenerator() {
               onClick={copyScript}
               className="absolute top-3 right-3 px-3 py-1.5 text-xs font-medium bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors"
             >
-              {copied ? "Copié !" : "Copier"}
+              {copied ? tr("Copié !", "Copied!") : tr("Copier", "Copy")}
             </button>
           </div>
 
@@ -203,14 +209,14 @@ export function ColdCallScriptGenerator() {
               onClick={generateScript}
               className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-foreground/5 transition-colors"
             >
-              Régénérer
+              {tr("Régénérer", "Regenerate")}
             </button>
           </div>
 
           <div className="mt-4 p-4 rounded-lg bg-accent/5 border border-accent/20">
-            <p className="text-sm font-semibold mb-2">Variables à personnaliser</p>
+            <p className="text-sm font-semibold mb-2">{tr("Variables à personnaliser", "Variables to personalize")}</p>
             <div className="flex flex-wrap gap-2">
-              {["{prénom}", "{entreprise}"].map((v) => (
+              {[tr("{prénom}", "{first name}"), tr("{entreprise}", "{company}")].map((v) => (
                 <span key={v} className="px-2 py-1 text-xs bg-accent/10 text-accent rounded">
                   {v}
                 </span>

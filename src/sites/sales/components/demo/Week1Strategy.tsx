@@ -2,22 +2,23 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const CAMPAIGN_BRIEF = {
+const getCampaignBrief = (tr: Tr) => ({
   client: "CloudAxis",
   service: "Managed Cloud & DevOps Services",
   market: "France",
-  segment: "SaaS & Tech, 50-250 employés",
-  avgDeal: "30 000 €",
-};
+  segment: tr("SaaS & Tech, 50-250 employés", "SaaS & Tech, 50-250 employees"),
+  avgDeal: tr("30 000 €", "€30,000"),
+});
 
-const ICP_ITEMS = [
-  { label: "Taille", value: "50–250 employés" },
-  { label: "Industrie", value: "SaaS & Tech B2B" },
-  { label: "Revenue", value: "5M–50M €" },
-  { label: "Géographie", value: "France" },
-  { label: "Technologie", value: "Cloud AWS/GCP/Azure" },
-  { label: "Trigger", value: "Scaling / Migration cloud" },
+const getIcpItems = (tr: Tr) => [
+  { label: tr("Taille", "Size"), value: tr("50–250 employés", "50–250 employees") },
+  { label: tr("Industrie", "Industry"), value: tr("SaaS & Tech B2B", "B2B SaaS & Tech") },
+  { label: "Revenue", value: tr("5M–50M €", "€5M–50M") },
+  { label: tr("Géographie", "Geography"), value: "France" },
+  { label: tr("Technologie", "Technology"), value: tr("Cloud AWS/GCP/Azure", "AWS/GCP/Azure cloud") },
+  { label: "Trigger", value: tr("Scaling / Migration cloud", "Scaling / Cloud migration") },
 ];
 
 const PERSONAS = [
@@ -26,13 +27,17 @@ const PERSONAS = [
   { role: "Head of Infra", priority: "Secondary", color: "muted" },
 ];
 
-const OBJECTIONS = [
-  "On gère en interne",
-  "On a déjà un consultant",
-  "Pas de budget cette année",
+const getObjections = (tr: Tr) => [
+  tr("On gère en interne", "We handle it in-house"),
+  tr("On a déjà un consultant", "We already have a consultant"),
+  tr("Pas de budget cette année", "No budget this year"),
 ];
 
 export default function Week1Strategy() {
+  const { tr } = useLang();
+  const CAMPAIGN_BRIEF = getCampaignBrief(tr);
+  const ICP_ITEMS = getIcpItems(tr);
+  const OBJECTIONS = getObjections(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -66,11 +71,11 @@ export default function Week1Strategy() {
               </span>
             </div>
             <div className="px-3 py-1 rounded-full bg-foreground/5 border border-border">
-              <span className="text-xs text-muted">Campagne {CAMPAIGN_BRIEF.client}</span>
+              <span className="text-xs text-muted">{tr(`Campagne ${CAMPAIGN_BRIEF.client}`, `${CAMPAIGN_BRIEF.client} campaign`)}</span>
             </div>
           </div>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-tight">
-            Avant de prospecter, nous comprenons<span className="text-muted"> qui mérite votre attention.</span>
+            {tr("Avant de prospecter, nous comprenons", "Before prospecting, we understand")}<span className="text-muted"> {tr("qui mérite votre attention.", "who deserves your attention.")}</span>
           </h2>
         </motion.div>
 
@@ -96,7 +101,7 @@ export default function Week1Strategy() {
                 <span className="text-sm font-medium">{CAMPAIGN_BRIEF.segment}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-muted">Deal moyen:</span>
+                <span className="text-xs text-muted">{tr("Deal moyen:", "Average deal:")}</span>
                 <span className="text-sm font-bold">{CAMPAIGN_BRIEF.avgDeal}</span>
               </div>
             </div>
@@ -177,7 +182,7 @@ export default function Week1Strategy() {
             transition={{ duration: 0.5, delay: 0.4 }}
           >
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted mb-3">
-              Objections anticipées
+              {tr("Objections anticipées", "Anticipated objections")}
             </h3>
             <div className="flex flex-wrap gap-1.5 mb-4">
               {OBJECTIONS.map((obj, i) => (
@@ -193,9 +198,9 @@ export default function Week1Strategy() {
               ))}
             </div>
             <div className="mt-auto p-3 rounded-lg bg-accent/5 border border-accent/20">
-              <p className="text-[10px] text-accent uppercase font-semibold mb-1">Notre angle</p>
+              <p className="text-[10px] text-accent uppercase font-semibold mb-1">{tr("Notre angle", "Our angle")}</p>
               <p className="text-xs text-muted">
-                &ldquo;Vos équipes IT sont surchargées. Externalisez l&apos;ops, gardez le contrôle.&rdquo;
+                {tr("“Vos équipes IT sont surchargées. Externalisez l'ops, gardez le contrôle.”", "“Your IT teams are overloaded. Outsource the ops, keep control.”")}
               </p>
             </div>
           </motion.div>
@@ -209,9 +214,9 @@ export default function Week1Strategy() {
           transition={{ duration: 0.5, delay: 0.5 }}
         >
           {[
-            { label: "Pain", value: "Équipes DevOps débordées, incident response lente", icon: "!" },
-            { label: "Impact", value: "Downtime = perte de revenus, clients mécontents", icon: "→" },
-            { label: "CloudAxis résout", value: "24/7 managed ops, scaling automatisé", icon: "✓" },
+            { label: "Pain", value: tr("Équipes DevOps débordées, incident response lente", "Overwhelmed DevOps teams, slow incident response"), icon: "!" },
+            { label: "Impact", value: tr("Downtime = perte de revenus, clients mécontents", "Downtime = lost revenue, unhappy customers"), icon: "→" },
+            { label: tr("CloudAxis résout", "CloudAxis solves"), value: tr("24/7 managed ops, scaling automatisé", "24/7 managed ops, automated scaling"), icon: "✓" },
           ].map((item, i) => (
             <motion.div
               key={item.label}
@@ -247,14 +252,14 @@ export default function Week1Strategy() {
               </svg>
               <span className="text-xs font-semibold text-accent">ICP VALIDATED</span>
             </div>
-            <span className="text-sm text-muted hidden md:inline">Le marché est cadré.</span>
+            <span className="text-sm text-muted hidden md:inline">{tr("Le marché est cadré.", "The market is defined.")}</span>
           </div>
           <button
             type="button"
             onClick={scrollToWeek2}
             className="group flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
           >
-            <span className="text-sm font-medium">Construire la campagne</span>
+            <span className="text-sm font-medium">{tr("Construire la campagne", "Build the campaign")}</span>
             <motion.div
               animate={{ x: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}

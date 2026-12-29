@@ -2,8 +2,10 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import { useLang } from "@/i18n/useLang";
 
 export function MeetingCostCalculator() {
+  const { tr, eur } = useLang();
   const [salesReps, setSalesReps] = useState(3);
   const [avgSalary, setAvgSalary] = useState(50000);
   const [meetingsPerWeek, setMeetingsPerWeek] = useState(10);
@@ -37,14 +39,14 @@ export function MeetingCostCalculator() {
   return (
     <div className="bg-background border border-border rounded-2xl p-6 md:p-8">
       <h3 className="text-xl font-semibold mb-2">Meeting Cost Calculator</h3>
-      <p className="text-sm text-muted mb-6">Calculez le coût réel des rendez-vous manqués (no-shows).</p>
+      <p className="text-sm text-muted mb-6">{tr("Calculez le coût réel des rendez-vous manqués (no-shows).", "Calculate the real cost of missed meetings (no-shows).")}</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {/* Inputs */}
         <div className="space-y-5">
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Nombre de commerciaux</label>
+              <label className="text-sm font-medium">{tr("Nombre de commerciaux", "Number of sales reps")}</label>
               <span className="text-sm font-semibold">{salesReps}</span>
             </div>
             <input
@@ -59,8 +61,8 @@ export function MeetingCostCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Salaire annuel moyen</label>
-              <span className="text-sm font-semibold">{avgSalary.toLocaleString()} €</span>
+              <label className="text-sm font-medium">{tr("Salaire annuel moyen", "Average annual salary")}</label>
+              <span className="text-sm font-semibold">{eur(avgSalary)}</span>
             </div>
             <input
               type="range"
@@ -75,7 +77,7 @@ export function MeetingCostCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">RDV par semaine (par commercial)</label>
+              <label className="text-sm font-medium">{tr("RDV par semaine (par commercial)", "Meetings per week (per sales rep)")}</label>
               <span className="text-sm font-semibold">{meetingsPerWeek}</span>
             </div>
             <input
@@ -90,7 +92,7 @@ export function MeetingCostCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Taux de no-show</label>
+              <label className="text-sm font-medium">{tr("Taux de no-show", "No-show rate")}</label>
               <span className="text-sm font-semibold">{noShowRate}%</span>
             </div>
             <input
@@ -106,7 +108,7 @@ export function MeetingCostCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Durée moyenne RDV</label>
+              <label className="text-sm font-medium">{tr("Durée moyenne RDV", "Average meeting length")}</label>
               <span className="text-sm font-semibold">{avgMeetingDuration} min</span>
             </div>
             <input
@@ -122,7 +124,7 @@ export function MeetingCostCalculator() {
 
           <div>
             <div className="flex justify-between mb-2">
-              <label className="text-sm font-medium">Temps de préparation</label>
+              <label className="text-sm font-medium">{tr("Temps de préparation", "Preparation time")}</label>
               <span className="text-sm font-semibold">{prepTime} min</span>
             </div>
             <input
@@ -144,25 +146,25 @@ export function MeetingCostCalculator() {
           className="space-y-4"
         >
           <div className="p-4 rounded-xl bg-foreground/[0.02] border border-border">
-            <p className="text-sm text-muted mb-1">Coût par rendez-vous</p>
-            <p className="text-3xl font-bold">{result.costPerMeeting} €</p>
+            <p className="text-sm text-muted mb-1">{tr("Coût par rendez-vous", "Cost per meeting")}</p>
+            <p className="text-3xl font-bold">{eur(result.costPerMeeting)}</p>
           </div>
 
           <div className="p-4 rounded-xl bg-foreground/[0.02] border border-border">
-            <p className="text-sm text-muted mb-1">No-shows par semaine</p>
+            <p className="text-sm text-muted mb-1">{tr("No-shows par semaine", "No-shows per week")}</p>
             <p className="text-3xl font-bold text-red-500">{result.noShowsPerWeek}</p>
           </div>
 
           <div className="p-4 rounded-xl bg-red-500/5 border border-red-500/20">
-            <p className="text-sm text-muted mb-1">Coût hebdomadaire des no-shows</p>
-            <p className="text-3xl font-bold text-red-500">{result.weeklyCostNoShows.toLocaleString()} €</p>
+            <p className="text-sm text-muted mb-1">{tr("Coût hebdomadaire des no-shows", "Weekly cost of no-shows")}</p>
+            <p className="text-3xl font-bold text-red-500">{eur(result.weeklyCostNoShows)}</p>
           </div>
 
           <div className="p-6 rounded-xl bg-red-500/10 border border-red-500/30">
-            <p className="text-sm text-muted mb-1">Coût annuel des no-shows</p>
-            <p className="text-4xl font-bold text-red-500">{result.annualCostNoShows.toLocaleString()} €</p>
+            <p className="text-sm text-muted mb-1">{tr("Coût annuel des no-shows", "Annual cost of no-shows")}</p>
+            <p className="text-4xl font-bold text-red-500">{eur(result.annualCostNoShows)}</p>
             <p className="text-sm text-muted mt-2">
-              = {result.hoursLostPerYear} heures perdues / an
+              = {result.hoursLostPerYear} {tr("heures perdues / an", "hours lost / year")}
             </p>
           </div>
         </motion.div>
@@ -170,11 +172,11 @@ export function MeetingCostCalculator() {
 
       <div className="p-4 rounded-lg bg-accent/5 border border-accent/20">
         <p className="text-sm">
-          <span className="font-semibold">Conseil :</span> Réduire le taux de no-show de 25% à 10% pourrait vous faire économiser{" "}
+          <span className="font-semibold">{tr("Conseil :", "Tip:")}</span> {tr("Réduire le taux de no-show de 25% à 10% pourrait vous faire économiser", "Reducing the no-show rate from 25% to 10% could save you")}{" "}
           <span className="font-semibold text-accent">
-            {Math.round(result.annualCostNoShows * 0.6).toLocaleString()} € / an
+            {eur(Math.round(result.annualCostNoShows * 0.6))} {tr("/ an", "/ year")}
           </span>
-          . Des rappels SMS et une meilleure qualification en amont peuvent y contribuer.
+          {tr(". Des rappels SMS et une meilleure qualification en amont peuvent y contribuer.", ". SMS reminders and better upfront qualification can help.")}
         </p>
       </div>
     </div>

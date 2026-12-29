@@ -2,34 +2,39 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const INDUSTRIES = [
+const getIndustries = (tr: Tr) => [
   { value: "saas", label: "SaaS / Tech" },
-  { value: "services", label: "Services B2B" },
+  { value: "services", label: tr("Services B2B", "B2B Services") },
   { value: "ecommerce", label: "E-commerce" },
   { value: "finance", label: "Finance" },
-  { value: "industry", label: "Industrie" },
-  { value: "health", label: "Santé" },
-  { value: "consulting", label: "Conseil" },
+  { value: "industry", label: tr("Industrie", "Industry") },
+  { value: "health", label: tr("Santé", "Healthcare") },
+  { value: "consulting", label: tr("Conseil", "Consulting") },
 ];
 
-const PAIN_POINTS = [
-  { value: "growth", label: "Croissance / Acquisition clients" },
-  { value: "efficiency", label: "Efficacité commerciale" },
-  { value: "cost", label: "Réduction des coûts" },
-  { value: "quality", label: "Qualité des leads" },
-  { value: "time", label: "Gain de temps" },
-  { value: "conversion", label: "Taux de conversion" },
+const getPainPoints = (tr: Tr) => [
+  { value: "growth", label: tr("Croissance / Acquisition clients", "Growth / Customer acquisition") },
+  { value: "efficiency", label: tr("Efficacité commerciale", "Sales efficiency") },
+  { value: "cost", label: tr("Réduction des coûts", "Cost reduction") },
+  { value: "quality", label: tr("Qualité des leads", "Lead quality") },
+  { value: "time", label: tr("Gain de temps", "Time savings") },
+  { value: "conversion", label: tr("Taux de conversion", "Conversion rate") },
 ];
 
-const TONES = [
-  { value: "professional", label: "Professionnel" },
-  { value: "casual", label: "Décontracté" },
+const getTones = (tr: Tr) => [
+  { value: "professional", label: tr("Professionnel", "Professional") },
+  { value: "casual", label: tr("Décontracté", "Casual") },
   { value: "direct", label: "Direct" },
-  { value: "curious", label: "Curieux" },
+  { value: "curious", label: tr("Curieux", "Curious") },
 ];
 
 export function ColdEmailGenerator() {
+  const { locale, tr } = useLang();
+  const INDUSTRIES = getIndustries(tr);
+  const PAIN_POINTS = getPainPoints(tr);
+  const TONES = getTones(tr);
   const [industry, setIndustry] = useState("");
   const [painPoint, setPainPoint] = useState("");
   const [tone, setTone] = useState("");
@@ -51,6 +56,7 @@ export function ColdEmailGenerator() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "cold-email",
+          locale,
           data: {
             industry: INDUSTRIES.find((i) => i.value === industry)?.label,
             painPoint: PAIN_POINTS.find((p) => p.value === painPoint)?.label,
@@ -68,7 +74,7 @@ export function ColdEmailGenerator() {
         setResult(data.result);
       }
     } catch {
-      setError("Erreur lors de la génération. Réessayez.");
+      setError(tr("Erreur lors de la génération. Réessayez.", "Something went wrong during generation. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -92,19 +98,19 @@ export function ColdEmailGenerator() {
         </div>
         <div>
           <h3 className="text-xl font-semibold">Cold Email Generator</h3>
-          <p className="text-sm text-muted">Propulsé par l&apos;IA</p>
+          <p className="text-sm text-muted">{tr("Propulsé par l'IA", "Powered by AI")}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div>
-          <label className="text-sm font-medium mb-2 block">Industrie cible *</label>
+          <label className="text-sm font-medium mb-2 block">{tr("Industrie cible *", "Target industry *")}</label>
           <select
             value={industry}
             onChange={(e) => setIndustry(e.target.value)}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           >
-            <option value="">Sélectionner...</option>
+            <option value="">{tr("Sélectionner...", "Select...")}</option>
             {INDUSTRIES.map((i) => (
               <option key={i.value} value={i.value}>{i.label}</option>
             ))}
@@ -118,7 +124,7 @@ export function ColdEmailGenerator() {
             onChange={(e) => setPainPoint(e.target.value)}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           >
-            <option value="">Sélectionner...</option>
+            <option value="">{tr("Sélectionner...", "Select...")}</option>
             {PAIN_POINTS.map((p) => (
               <option key={p.value} value={p.value}>{p.label}</option>
             ))}
@@ -126,13 +132,13 @@ export function ColdEmailGenerator() {
         </div>
 
         <div>
-          <label className="text-sm font-medium mb-2 block">Ton *</label>
+          <label className="text-sm font-medium mb-2 block">{tr("Ton *", "Tone *")}</label>
           <select
             value={tone}
             onChange={(e) => setTone(e.target.value)}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           >
-            <option value="">Sélectionner...</option>
+            <option value="">{tr("Sélectionner...", "Select...")}</option>
             {TONES.map((t) => (
               <option key={t.value} value={t.value}>{t.label}</option>
             ))}
@@ -140,12 +146,12 @@ export function ColdEmailGenerator() {
         </div>
 
         <div>
-          <label className="text-sm font-medium mb-2 block">Votre proposition de valeur</label>
+          <label className="text-sm font-medium mb-2 block">{tr("Votre proposition de valeur", "Your value proposition")}</label>
           <input
             type="text"
             value={valueProposition}
             onChange={(e) => setValueProposition(e.target.value)}
-            placeholder="Ex: génération de 15 RDV qualifiés/mois"
+            placeholder={tr("Ex: génération de 15 RDV qualifiés/mois", "E.g. generating 15 qualified meetings/month")}
             className="w-full px-3 py-2 border border-border rounded-lg bg-background"
           />
         </div>
@@ -163,14 +169,14 @@ export function ColdEmailGenerator() {
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
             </svg>
-            Génération en cours...
+            {tr("Génération en cours...", "Generating...")}
           </>
         ) : (
           <>
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-            Générer avec l&apos;IA
+            {tr("Générer avec l'IA", "Generate with AI")}
           </>
         )}
       </button>
@@ -196,7 +202,7 @@ export function ColdEmailGenerator() {
               onClick={copyToClipboard}
               className="absolute top-3 right-3 px-3 py-1.5 text-xs font-medium bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors"
             >
-              {copied ? "Copié !" : "Copier"}
+              {copied ? tr("Copié !", "Copied!") : tr("Copier", "Copy")}
             </button>
           </div>
 
@@ -206,14 +212,14 @@ export function ColdEmailGenerator() {
               onClick={generateEmail}
               className="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-foreground/5 transition-colors"
             >
-              Régénérer
+              {tr("Régénérer", "Regenerate")}
             </button>
           </div>
 
           <div className="mt-4 p-4 rounded-lg bg-accent/5 border border-accent/20">
-            <p className="text-sm font-semibold mb-2">Variables à personnaliser</p>
+            <p className="text-sm font-semibold mb-2">{tr("Variables à personnaliser", "Variables to personalize")}</p>
             <div className="flex flex-wrap gap-2">
-              {["{prénom}", "{entreprise}"].map((v) => (
+              {[tr("{prénom}", "{first name}"), tr("{entreprise}", "{company}")].map((v) => (
                 <span key={v} className="px-2 py-1 text-xs bg-accent/10 text-accent rounded">
                   {v}
                 </span>

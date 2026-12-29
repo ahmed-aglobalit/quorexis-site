@@ -4,6 +4,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
 
+function openAssistant() {
+  window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
+}
+
 type NextStepCTAProps = {
   eyebrow?: string;
   headline: string;
@@ -12,6 +16,8 @@ type NextStepCTAProps = {
   ctaText: string;
   ctaHref?: string;
   ctaOnClick?: () => void;
+  /** For server pages, which cannot pass a function */
+  ctaOpensAssistant?: boolean;
   secondaryCtaText?: string;
   secondaryCtaHref?: string;
   secondaryCtaOnClick?: () => void;
@@ -26,6 +32,7 @@ export default function NextStepCTA({
   ctaText,
   ctaHref,
   ctaOnClick,
+  ctaOpensAssistant = false,
   secondaryCtaText,
   secondaryCtaHref,
   secondaryCtaOnClick,
@@ -107,7 +114,7 @@ export default function NextStepCTA({
           ) : (
             <button
               type="button"
-              onClick={ctaOnClick}
+              onClick={ctaOpensAssistant ? openAssistant : ctaOnClick}
               className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20 transition-all duration-200"
             >
               {ctaText}

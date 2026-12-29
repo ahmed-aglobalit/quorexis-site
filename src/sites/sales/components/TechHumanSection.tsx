@@ -2,21 +2,22 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLang, type Tr } from "@/i18n/useLang";
 
-const TECH_ITEMS = [
-  { label: "Enrichissement data", icon: "database" },
-  { label: "Recherche IA", icon: "brain" },
+const getTechItems = (tr: Tr) => [
+  { label: tr("Enrichissement data", "Data enrichment"), icon: "database" },
+  { label: tr("Recherche IA", "AI research"), icon: "brain" },
   { label: "Segmentation", icon: "filter" },
-  { label: "Automatisation workflow", icon: "workflow" },
-  { label: "Sync CRM", icon: "sync" },
+  { label: tr("Automatisation workflow", "Workflow automation"), icon: "workflow" },
+  { label: tr("Sync CRM", "CRM sync"), icon: "sync" },
 ];
 
-const HUMAN_ITEMS = [
-  { label: "Appels de découverte", icon: "phone" },
-  { label: "Gestion des objections", icon: "shield" },
+const getHumanItems = (tr: Tr) => [
+  { label: tr("Appels de découverte", "Discovery calls"), icon: "phone" },
+  { label: tr("Gestion des objections", "Objection handling"), icon: "shield" },
   { label: "Qualification", icon: "check" },
-  { label: "Construction de relations", icon: "heart" },
-  { label: "Prise de RDV", icon: "calendar" },
+  { label: tr("Construction de relations", "Relationship building"), icon: "heart" },
+  { label: tr("Prise de RDV", "Meeting booking"), icon: "calendar" },
 ];
 
 function TechIcon({ type }: { type: string }) {
@@ -90,6 +91,9 @@ function TechIcon({ type }: { type: string }) {
 }
 
 export default function TechHumanSection() {
+  const { tr } = useLang();
+  const TECH_ITEMS = getTechItems(tr);
+  const HUMAN_ITEMS = getHumanItems(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -104,10 +108,10 @@ export default function TechHumanSection() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">
-            La technologie pour scaler.
+            {tr("La technologie pour scaler.", "Technology to scale.")}
           </h2>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-muted mt-2">
-            L&apos;humain pour la confiance.
+            {tr("L'humain pour la confiance.", "Humans for trust.")}
           </h2>
         </motion.div>
 
@@ -126,7 +130,7 @@ export default function TechHumanSection() {
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold">Technologie</h3>
+              <h3 className="text-xl font-semibold">{tr("Technologie", "Technology")}</h3>
             </div>
 
             <div className="space-y-4">
@@ -153,7 +157,7 @@ export default function TechHumanSection() {
               transition={{ duration: 0.6, delay: 0.8 }}
             >
               <p className="text-sm text-accent font-medium">
-                Automatise le répétitif. Amplifie le stratégique.
+                {tr("Automatise le répétitif. Amplifie le stratégique.", "Automates the repetitive. Amplifies the strategic.")}
               </p>
             </motion.div>
           </motion.div>
@@ -172,7 +176,7 @@ export default function TechHumanSection() {
                   <circle cx="12" cy="7" r="4" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold">SDR Humain</h3>
+              <h3 className="text-xl font-semibold">{tr("SDR Humain", "Human SDR")}</h3>
             </div>
 
             <div className="space-y-4">
@@ -199,7 +203,7 @@ export default function TechHumanSection() {
               transition={{ duration: 0.6, delay: 0.9 }}
             >
               <p className="text-sm text-green-600 font-medium">
-                Crée la confiance. Construit les relations. Conclut les deals.
+                {tr("Crée la confiance. Construit les relations. Conclut les deals.", "Creates trust. Builds relationships. Closes deals.")}
               </p>
             </motion.div>
           </motion.div>
@@ -213,9 +217,9 @@ export default function TechHumanSection() {
           transition={{ duration: 0.8, delay: 1 }}
         >
           <div className="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-foreground/5 border border-border">
-            <span className="text-lg font-semibold">Technologie</span>
+            <span className="text-lg font-semibold">{tr("Technologie", "Technology")}</span>
             <span className="text-2xl text-accent">+</span>
-            <span className="text-lg font-semibold">Humain</span>
+            <span className="text-lg font-semibold">{tr("Humain", "Humans")}</span>
             <span className="text-2xl text-muted">=</span>
             <span className="text-lg font-semibold text-accent">Pipeline</span>
           </div>
@@ -229,14 +233,14 @@ export default function TechHumanSection() {
           transition={{ duration: 0.6, delay: 1.2 }}
         >
           <p className="text-center text-muted mb-4">
-            Qui est derrière Quorexis ?
+            {tr("Qui est derrière Quorexis ?", "Who is behind Quorexis?")}
           </p>
           <motion.div
             className="flex flex-col items-center text-accent"
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
           >
-            <span className="text-sm font-semibold mb-1">Rencontrez les fondateurs</span>
+            <span className="text-sm font-semibold mb-1">{tr("Rencontrez les fondateurs", "Meet the founders")}</span>
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>

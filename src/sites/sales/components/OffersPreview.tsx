@@ -4,23 +4,24 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { PRICING_CONFIG } from "../config/pricing";
+import { useLang, type Tr } from "@/i18n/useLang";
 
 function openAssistant() {
   window.dispatchEvent(new CustomEvent("quorexis:open-assistant", { detail: { mode: "ai" } }));
 }
 
-const OFFERS = [
+const getOffers = (tr: Tr) => [
   {
     key: "starter",
     step: "01",
     stepLabel: "TEST",
     name: "STARTER",
-    headline: "Lancer et valider votre outbound.",
+    headline: tr("Lancer et valider votre outbound.", "Launch and validate your outbound."),
     price: PRICING_CONFIG.starter.monthlyPrice,
-    sdrLabel: "SDR partagé",
-    description: "Pour valider un ICP, tester un marché et commencer à générer des conversations sans construire une équipe SDR complète.",
-    highlights: ["ICP & Data", "Cold Email", "LinkedIn", "Qualification SDR"],
-    outcome: "Commencez à transformer votre marché cible en conversations.",
+    sdrLabel: tr("SDR partagé", "Shared SDR"),
+    description: tr("Pour valider un ICP, tester un marché et commencer à générer des conversations sans construire une équipe SDR complète.", "To validate an ICP, test a market and start generating conversations without building a full SDR team."),
+    highlights: ["ICP & Data", "Cold Email", "LinkedIn", tr("Qualification SDR", "SDR qualification")],
+    outcome: tr("Commencez à transformer votre marché cible en conversations.", "Start turning your target market into conversations."),
     anchor: "starter",
   },
   {
@@ -28,13 +29,13 @@ const OFFERS = [
     step: "02",
     stepLabel: "BUILD",
     name: "GROWTH",
-    headline: "Transformez l'outbound en canal d'acquisition.",
+    headline: tr("Transformez l'outbound en canal d'acquisition.", "Turn outbound into an acquisition channel."),
     price: PRICING_CONFIG.growth.monthlyPrice,
-    sdrLabel: "1 SDR dédié",
-    sdrSub: "Dédié à votre campagne",
-    description: "Une véritable capacité commerciale pour générer régulièrement des conversations et rendez-vous qualifiés.",
-    highlights: ["1 SDR dédié", "Email + LinkedIn + Cold Call", "Data avancée", "Dashboard & optimisation"],
-    outcome: "Votre équipe commerciale reçoit des opportunités. Elle se concentre sur le closing.",
+    sdrLabel: tr("1 SDR dédié", "1 dedicated SDR"),
+    sdrSub: tr("Dédié à votre campagne", "Dedicated to your campaign"),
+    description: tr("Une véritable capacité commerciale pour générer régulièrement des conversations et rendez-vous qualifiés.", "Real sales capacity to generate qualified conversations and meetings on a regular basis."),
+    highlights: [tr("1 SDR dédié", "1 dedicated SDR"), "Email + LinkedIn + Cold Call", tr("Data avancée", "Advanced data"), tr("Dashboard & optimisation", "Dashboard & optimization")],
+    outcome: tr("Votre équipe commerciale reçoit des opportunités. Elle se concentre sur le closing.", "Your sales team receives opportunities. It focuses on closing."),
     anchor: "growth",
     highlight: true,
   },
@@ -43,18 +44,19 @@ const OFFERS = [
     step: "03",
     stepLabel: "SCALE",
     name: "SCALE",
-    headline: "Construisez une véritable force outbound.",
+    headline: tr("Construisez une véritable force outbound.", "Build a real outbound force."),
     price: PRICING_CONFIG.scale.monthlyPrice,
-    sdrLabel: "2 SDR Senior",
+    sdrLabel: tr("2 SDR Senior", "2 senior SDRs"),
     sdrSub: "+ Team Lead",
-    description: "Une équipe structurée pour adresser plusieurs ICP, plusieurs marchés et augmenter fortement votre capacité de prospection.",
-    highlights: ["2 SDR Senior", "Team Lead", "Multichannel", "Data + Automation + AI"],
-    outcome: "Plus de capacité. Plus de conversations. Plus d'opportunités.",
+    description: tr("Une équipe structurée pour adresser plusieurs ICP, plusieurs marchés et augmenter fortement votre capacité de prospection.", "A structured team to address several ICPs and several markets, and greatly increase your prospecting capacity."),
+    highlights: [tr("2 SDR Senior", "2 senior SDRs"), "Team Lead", "Multichannel", "Data + Automation + AI"],
+    outcome: tr("Plus de capacité. Plus de conversations. Plus d'opportunités.", "More capacity. More conversations. More opportunities."),
     anchor: "scale",
   },
 ];
 
-function OfferCard({ offer, index }: { offer: typeof OFFERS[0]; index: number }) {
+function OfferCard({ offer, index }: { offer: ReturnType<typeof getOffers>[0]; index: number }) {
+  const { tr, eur } = useLang();
   const isHighlight = offer.highlight;
 
   return (
@@ -74,7 +76,7 @@ function OfferCard({ offer, index }: { offer: typeof OFFERS[0]; index: number })
       >
         {isHighlight && (
           <div className="absolute -top-3 left-8 px-4 py-1 bg-accent text-white text-xs font-semibold rounded-full uppercase tracking-wider">
-            Recommandé
+            {tr("Recommandé", "Recommended")}
           </div>
         )}
 
@@ -137,19 +139,19 @@ function OfferCard({ offer, index }: { offer: typeof OFFERS[0]; index: number })
         <div className={`p-4 rounded-xl mb-6 ${isHighlight ? "bg-accent/20" : "bg-foreground/5"}`}>
           <div className="flex items-baseline gap-1">
             <span className={`text-3xl font-bold ${isHighlight ? "text-background" : ""}`}>
-              {offer.price.toLocaleString("fr-FR")} €
+              {eur(offer.price)}
             </span>
-            <span className={`text-sm ${isHighlight ? "text-background/50" : "text-muted"}`}>/mois</span>
+            <span className={`text-sm ${isHighlight ? "text-background/50" : "text-muted"}`}>{tr("/mois", "/month")}</span>
           </div>
           <p className={`text-xs mt-1 ${isHighlight ? "text-accent" : "text-accent"}`}>
-            +50 € / rendez-vous qualifié tenu
+            {tr("+50 € / rendez-vous qualifié tenu", "+€50 / qualified meeting held")}
           </p>
         </div>
 
         {/* CTA indicator */}
         <div className={`flex items-center justify-between pt-4 border-t ${isHighlight ? "border-background/20" : "border-border"}`}>
           <span className={`text-sm font-semibold ${isHighlight ? "text-background" : "text-foreground"}`}>
-            Découvrir {offer.name}
+            {tr("Découvrir", "Discover")} {offer.name}
           </span>
           <svg
             className={`w-5 h-5 transition-transform duration-200 group-hover:translate-x-1 ${isHighlight ? "text-accent" : "text-accent"}`}
@@ -167,6 +169,8 @@ function OfferCard({ offer, index }: { offer: typeof OFFERS[0]; index: number })
 }
 
 export default function OffersPreview() {
+  const { tr } = useLang();
+  const OFFERS = getOffers(tr);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -181,14 +185,13 @@ export default function OffersPreview() {
           transition={{ duration: 0.6 }}
         >
           <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-4">
-            Choisissez votre moteur outbound
+            {tr("Choisissez votre moteur outbound", "Choose your outbound engine")}
           </p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight max-w-3xl mx-auto">
-            Combien de pipeline voulez-vous construire ?
+            {tr("Combien de pipeline voulez-vous construire ?", "How much pipeline do you want to build?")}
           </h2>
           <p className="mt-6 text-lg text-muted max-w-2xl mx-auto">
-            Quorexis vous permet de démarrer avec une capacité ciblée, puis d&apos;augmenter progressivement
-            votre puissance commerciale à mesure que votre acquisition se développe.
+            {tr("Quorexis vous permet de démarrer avec une capacité ciblée, puis d'augmenter progressivement votre puissance commerciale à mesure que votre acquisition se développe.", "Quorexis lets you start with targeted capacity, then gradually increase your sales power as your acquisition grows.")}
           </p>
         </motion.div>
 
@@ -208,10 +211,10 @@ export default function OffersPreview() {
           transition={{ duration: 0.5 }}
         >
           <p className="text-lg font-medium mb-4">
-            Le bon sujet n&apos;est pas seulement « combien cela coûte ? »
+            {tr("Le bon sujet n'est pas seulement « combien cela coûte ? »", "The real question isn't just “how much does it cost?”")}
           </p>
           <p className="text-muted">
-            C&apos;est « combien de pipeline cette capacité peut-elle créer ? »
+            {tr("C'est « combien de pipeline cette capacité peut-elle créer ? »", "It's “how much pipeline can this capacity create?”")}
           </p>
         </motion.div>
 
@@ -223,7 +226,7 @@ export default function OffersPreview() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <span className="px-3 py-1.5 rounded-lg bg-foreground/5 border border-border">Investissement</span>
+          <span className="px-3 py-1.5 rounded-lg bg-foreground/5 border border-border">{tr("Investissement", "Investment")}</span>
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
@@ -231,7 +234,7 @@ export default function OffersPreview() {
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
-          <span className="px-3 py-1.5 rounded-lg bg-foreground/5 border border-border">RDV qualifiés</span>
+          <span className="px-3 py-1.5 rounded-lg bg-foreground/5 border border-border">{tr("RDV qualifiés", "Qualified meetings")}</span>
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
@@ -252,20 +255,20 @@ export default function OffersPreview() {
               onClick={openAssistant}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-all duration-200"
             >
-              Parler de mon marché
+              {tr("Parler de mon marché", "Discuss my market")}
             </button>
             <Link
               href="/tools/budget-calculator"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-foreground text-background font-semibold rounded-lg hover:bg-foreground/90 transition-all duration-200"
             >
-              Calculer mon potentiel
+              {tr("Calculer mon potentiel", "Calculate my potential")}
             </Link>
           </div>
           <Link
             href="/offres"
             className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground transition-colors"
           >
-            Voir toutes les offres en détail
+            {tr("Voir toutes les offres en détail", "See all offers in detail")}
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -277,14 +280,14 @@ export default function OffersPreview() {
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <p className="text-center text-muted mb-4">
-              Et concrètement, que se passe-t-il ensuite ?
+              {tr("Et concrètement, que se passe-t-il ensuite ?", "So what actually happens next?")}
             </p>
             <motion.div
               className="flex flex-col items-center text-accent"
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
             >
-              <span className="text-sm font-semibold mb-1">Vos 4 premières semaines</span>
+              <span className="text-sm font-semibold mb-1">{tr("Vos 4 premières semaines", "Your first 4 weeks")}</span>
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
               </svg>
