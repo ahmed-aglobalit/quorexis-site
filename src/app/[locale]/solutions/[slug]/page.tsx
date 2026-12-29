@@ -58,13 +58,7 @@ export default async function SolutionPage({
   const t = await getTranslations({ locale, namespace: "solutions" });
   const navT = await getTranslations({ locale, namespace: "nav" });
 
-  const capabilities = [0, 1, 2, 3, 4, 5].map((i) => {
-    try {
-      return t(`${key}.capabilities.${i}`);
-    } catch {
-      return null;
-    }
-  }).filter(Boolean);
+  const capabilities = t.raw(`${key}.capabilities`) as string[];
 
   return (
     <>

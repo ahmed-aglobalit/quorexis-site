@@ -44,6 +44,11 @@ export default function SalesHeader() {
     router.replace(pathname, { locale: targetLocale });
   }, [router, pathname, targetLocale]);
 
+  // the root layout is not rendered again when the visitor switches language
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(false);
