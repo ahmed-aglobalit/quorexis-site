@@ -96,7 +96,7 @@ export default function SalesFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/confidentialite" className="hover:text-foreground transition-colors">
+                <Link href="/privacy" className="hover:text-foreground transition-colors">
                   {t("privacy")}
                 </Link>
               </li>

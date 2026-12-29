@@ -16,7 +16,7 @@ export default function Footer() {
             <Link href="/mentions-legales" className="hover:text-foreground transition-colors">
               {t("legal")}
             </Link>
-            <Link href="/confidentialite" className="hover:text-foreground transition-colors">
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
               {t("privacy")}
             </Link>
             <a
